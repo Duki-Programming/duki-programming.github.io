@@ -128,8 +128,12 @@ class Cinema {
       this.chart.configure(settings,instrument);this.drawings.bindSeries();this.chart.setData([],true);this.configureControls();
       if(data.instrument.venue!=='yahoo'){
         const context=data.context;
-        this.feed=new CryptoFeed(data.instrument,data.interval,(bars,reset,incremental)=>{if(this.state?.context===context)this.bars({bars},reset,incremental);},status=>{
-          if(this.state?.context===context)this.source.textContent='Binance · '+(data.instrument.venue==='futures'?'무기한 선물':'현물')+' · '+(status==='live'?'실시간':'재연결 중');
+        this.feed=new CryptoFeed(data.instrument,data.interval,(bars,reset,incremental)=>{if(this.state?.context===context)this.bars({bars},reset,incremental);},(status,history,archiveEnd)=>{
+          if(this.state?.context!==context)return;
+          const labels=['Binance',data.instrument.venue==='futures'?'무기한 선물':'현물',status==='live'?'실시간':'재연결 중'];
+          if(history==='archive')labels.push('과거 봉 '+new Date(archiveEnd*1000-1).toLocaleDateString('ko-KR',{timeZone:'UTC'})+'까지 (UTC)');
+          else if(!history)labels.push('과거 봉 연결 중');
+          this.source.textContent=labels.join(' · ');
         });
         this.feed.suspended=this.backgrounded||document.hidden||data.media?.tab!=='chart';if(!this.feed.suspended)this.feed.start();
       }
