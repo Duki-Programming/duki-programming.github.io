@@ -31,6 +31,13 @@ ko:
       icon: /assets/programs/market-peek/icon.png
       url: /market-peek/
       featured: true
+    - id: tangotange
+      title: TangoTange
+      description: JLPT N3·N4 단어 1,231개와 예문을 화면 한쪽에 띄워 읽는 일본어 단어장입니다.
+      platform: Windows · x64
+      icon: /assets/programs/tangotange/icon.png
+      url: /tangotange/
+      featured: false
     - id: doro-modbus
       title: Doro Modbus
       description: Modbus RTU Master / Slave 시뮬레이터. CSV 주소 관리와 테스트 값 생성, 통신 그래프를 지원합니다.
@@ -86,6 +93,13 @@ en:
       icon: /assets/programs/market-peek/icon.png
       url: /market-peek/en/
       featured: true
+    - id: tangotange
+      title: TangoTange
+      description: A compact Japanese vocabulary reader with 1,231 JLPT N3 and N4 words, Korean readings, and examples.
+      platform: Windows · x64
+      icon: /assets/programs/tangotange/icon.png
+      url: /tangotange/en/
+      featured: false
     - id: doro-modbus
       title: Doro Modbus
       description: Modbus RTU Master / Slave simulator with CSV address lists, value generators, and graphs.
@@ -142,6 +156,13 @@ ja:
     icon: "/assets/programs/market-peek/icon.png"
     url: "/market-peek/ja/"
     featured: true
+  - id: tangotange
+    title: TangoTange
+    description: JLPT N3・N4の1,231語を、韓国語の意味や例文と一緒に読めるデスクトップ単語帳。
+    platform: Windows · x64
+    icon: /assets/programs/tangotange/icon.png
+    url: /tangotange/ja/
+    featured: false
   - id: doro-modbus
     title: Doro Modbus
     description: Modbus RTU Master / Slaveシミュレーター。CSVアドレス管理、テスト値の生成、通信グラフに対応しています。

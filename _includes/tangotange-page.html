@@ -1,0 +1,46 @@
+{% assign copy = site.data.tangotange_copy[page.lang] %}
+{% assign release = site.data.tangotange %}
+<a class="skip" href="#main">{{ copy.skip | escape }}</a>
+<header class="product-topbar market-peek-topbar wrap">
+  <a class="market-peek-home" href="{{ site.data.ui[page.lang].home_url | relative_url }}"><span aria-hidden="true">←</span> DUKI LAB</a>
+  {% include appearance-controls.html class="product-language" %}
+</header>
+<main id="main" class="tangotange-page">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="product-brand"><img src="{{ page.icon | relative_url }}" width="58" height="58" alt="">TangoTange</p>
+      <h1 id="hero-title">{{ copy.heading | escape }}<br><span>{{ copy.headline_end | escape }}</span></h1>
+      <p class="intro">{{ copy.intro | escape }}</p>
+      <a class="button reader-download" href="{{ release.download_url | escape }}">{{ copy.download | escape }} <span aria-hidden="true">↓</span></a>
+      <p class="reader-release"><span>Windows x64 · {{ release.download_bytes | divided_by: 1000000.0 | round: 1 }} MB · v{{ release.version }}</span><a href="{{ release.notes_url | escape }}">{{ copy.notes | escape }} ↗</a></p>
+    </div>
+    <figure class="reader-preview">
+      {% for mode in (0..1) %}
+        {% if mode == 0 %}{% assign theme = 'light' %}{% assign alt = copy.alt_light %}{% else %}{% assign theme = 'dark' %}{% assign alt = copy.alt_dark %}{% endif %}
+        {% assign screenshot = '/assets/programs/tangotange/reader-' | append: theme | append: '.png' | relative_url %}
+        <a class="reader-shot reader-shot--{{ theme }}" href="{{ screenshot }}"><img src="{{ screenshot }}" alt="{{ alt | escape }}" width="480" height="255"></a>
+      {% endfor %}
+      <figcaption>{{ copy.preview | escape }}</figcaption>
+    </figure>
+  </section>
+  <section class="reader-features wrap" aria-labelledby="features-title">
+    <h2 id="features-title">{{ copy.features | escape }}</h2>
+    <div class="reader-columns">
+      {% for card in copy.cards %}<article><h3>{{ card.title | escape }}</h3><p>{{ card.body | escape }}</p></article>{% endfor %}
+    </div>
+  </section>
+  <div class="reader-guide wrap">
+    <section aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">{{ copy.keys | escape }}</h2>
+      <dl class="reader-keys">{% for action in copy.actions %}<div><dt>{% for key in action.keys %}<kbd>{{ key | escape }}</kbd>{% endfor %}</dt><dd>{{ action.text | escape }}</dd></div>{% endfor %}</dl>
+    </section>
+    <section aria-labelledby="launch-title">
+      <h2 id="launch-title">{{ copy.run | escape }}</h2>
+      <p>{{ copy.run_body | escape }}</p><p>{{ copy.tray | escape }}</p>
+    </section>
+  </div>
+</main>
+<footer class="wrap product-footer">
+  <span class="brand"><img src="{{ page.icon | relative_url }}" width="28" height="28" alt="">TangoTange</span>
+  <div class="product-credits business-footer">{% include business-footer.html %}</div>
+</footer>
