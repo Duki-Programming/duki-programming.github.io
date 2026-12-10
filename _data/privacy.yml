@@ -3,7 +3,7 @@
     "title": "개인정보처리방침",
     "description": "Duki Lab 웹사이트의 개인정보 수집·이용, 보관, 외부 서비스 및 문의 안내입니다.",
     "intro": "Duki Lab은 프로그램 소개·다운로드 웹사이트를 운영하며 다음과 같이 정보를 처리합니다.",
-    "effective": "시행일: 2026년 10월 27일",
+    "effective": "시행일: 2026년 12월 10일",
     "language": "언어 선택",
     "home": "메인으로 돌아가기",
     "sections": [
@@ -12,6 +12,12 @@
         "paragraphs": [
           "프로그램 소개 페이지 방문, 다운로드 및 좋아요 이용 시 IP 주소, 접속 시각, 페이지·프로그램, 이용 행동, 다운로드 대상 운영체제를 자동으로 처리합니다. 좋아요 중복 방지를 위한 IP 기반 식별값도 생성합니다.",
           "방문자·조회·다운로드 통계, 중복 집계 방지와 서비스 운영 확인에 사용합니다. 이메일 문의 시에는 이메일 주소와 문의 내용을 처리합니다."
+        ]
+      },
+      {
+        "title": "Chart Club 음성 채팅",
+        "paragraphs": [
+          "음성에 참가하면 Chart Club은 계정과 현재 게임 맵을 확인하고 Cloudflare Realtime SFU를 통해 같은 맵의 참가자에게 실시간 음성을 전달합니다. 마이크는 직접 켤 때만 사용하며, 게임은 대화를 녹음하지 않습니다. 상대별 음성 차단은 계정에 저장되며 게임에서 해제할 수 있습니다."
         ]
       },
       {
@@ -83,7 +89,7 @@
     "title": "Privacy Policy",
     "description": "How Duki Lab handles website statistics, personal data, retention, external services, and privacy requests.",
     "intro": "This policy explains how Duki Lab handles information on its software information and download website.",
-    "effective": "Effective October 27, 2026",
+    "effective": "Effective December 10, 2026",
     "language": "Choose a language",
     "home": "Back to home",
     "sections": [
@@ -92,6 +98,12 @@
         "paragraphs": [
           "When you visit product pages, click downloads, or use likes, we automatically process IP addresses, timestamps, pages and product identifiers, actions, and the operating system targeted by a download. We also create an IP-based identifier to prevent duplicate likes.",
           "We use this information for visitor, view, and download statistics, deduplication, and operating the service. Email inquiries include your email address and message."
+        ]
+      },
+      {
+        "title": "Chart Club voice chat",
+        "paragraphs": [
+          "When you join voice chat, Chart Club uses your account and current game map to connect you with participants on that map through Cloudflare Realtime SFU. The microphone activates when you turn it on. The game does not record conversations. Your account stores your voice blocks, which you can remove in the game."
         ]
       },
       {
@@ -163,7 +175,7 @@
     "title": "プライバシーポリシー",
     "description": "Duki Labにおけるサイト統計、個人情報、保管期間、外部サービス、お問い合わせの取り扱いについて。",
     "intro": "Duki Labのプログラム紹介・ダウンロードサイトにおける情報の取り扱いを説明します。",
-    "effective": "施行日：2026年10月27日",
+    "effective": "施行日：2026年12月10日",
     "language": "言語を選択",
     "home": "ホームに戻る",
     "sections": [
@@ -172,6 +184,12 @@
         "paragraphs": [
           "製品ページの閲覧、ダウンロードのクリック、いいねの利用時に、IPアドレス、日時、ページと製品の識別子、操作内容、ダウンロード対象のOSを自動的に処理します。いいねの重複を防ぐため、IPアドレスを基にした識別子も作成します。",
           "これらの情報は訪問者数・閲覧数・ダウンロード数の統計、重複の除外、サービス運営に利用します。メールでのお問い合わせには、メールアドレスとメッセージ内容が含まれます。"
+        ]
+      },
+      {
+        "title": "Chart Club のボイスチャット",
+        "paragraphs": [
+          "ボイスチャットに参加すると、Chart Club はアカウントと現在のマップを確認し、Cloudflare Realtime SFU を通じて同じマップの参加者に音声をリアルタイムで中継します。マイクは自分でオンにしたときだけ使用します。ゲームは会話を録音しません。ユーザーごとの音声ブロックはアカウントに保存され、ゲーム内で解除できます。"
         ]
       },
       {

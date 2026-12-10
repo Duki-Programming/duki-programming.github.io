@@ -1,6 +1,6 @@
 // Godot listens on its canvas, while the cinema uses sibling DOM controls.
 // Only a text editing caret owns game keys; chart tools and video controls do not.
-const GAME_KEYS=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','KeyE','KeyP','KeyR']);
+const GAME_KEYS=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','KeyE','KeyP','KeyR','KeyT','KeyM']);
 const MOVEMENT_KEYS=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']);
 let activeKeyboard=null;
 // Every room transition returns key-up delivery to the persistent game canvas.
@@ -59,7 +59,7 @@ export class GameKeyboard {
       if(e.target!==canvas){this.dispatch('keyup',data);e.preventDefault();}
       return;
     }
-    if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey||this.room.gameTyping||document.querySelector('dialog[open]')||hasTextCaret(e.target)||hasTextCaret(document.activeElement))return;
+    if(e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey||this.room.gameTyping||document.querySelector('dialog[open]')||hasTextCaret(e.target)||hasTextCaret(document.activeElement))return;
     if(down)this.held.set(e.code,data);
     if(e.target!==canvas){this.dispatch(e.type,data);e.preventDefault();}
   }
