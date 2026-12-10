@@ -207,11 +207,11 @@ body {
 
 </script>
 <script src="./config.js"></script>
-<link rel="stylesheet" href="./cinema-game-20261210-chart1114a/cinema.css">
-<script src="./cinema-game-20261210-chart1114a/lightweight-charts.js"></script>
-<script type="module" src="./cinema-game-20261210-chart1114a/cinema.mjs"></script>
+<link rel="stylesheet" href="./cinema-game-20261211-chart1115a/cinema.css">
+<script src="./cinema-game-20261211-chart1115a/lightweight-charts.js"></script>
+<script type="module" src="./cinema-game-20261211-chart1115a/cinema.mjs"></script>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./app-game-20261210-chart1114a/icon-180.png">
+<link rel="apple-touch-icon" href="./app-game-20261211-chart1115a/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (() => {
@@ -271,11 +271,11 @@ body {
 <meta property="og:title" content="차트 클럽 · Chart Club">
 <meta property="og:description" content="수익으로 증명하는 사람들의 휴식처. 포지션을 공유하고 차트를 함께 그리며 다른 트레이더들과 만나요.">
 <meta property="og:url" content="https://duki-programming.github.io/chartclub/game/">
-<meta property="og:image" content="https://duki-programming.github.io/chartclub/game/app-game-20261210-chart1114a/preview.png">
+<meta property="og:image" content="https://duki-programming.github.io/chartclub/game/app-game-20261211-chart1115a/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://duki-programming.github.io/chartclub/game/app-game-20261210-chart1114a/preview.png">
+<meta name="twitter:image" content="https://duki-programming.github.io/chartclub/game/app-game-20261211-chart1115a/preview.png">
 <style>
 /* A gamepad or D-pad focuses the canvas: no focus ring or tap tint over the game. */
 html, body, canvas { -webkit-tap-highlight-color: transparent; }
@@ -286,8 +286,8 @@ html, body, canvas { -webkit-tap-highlight-color: transparent; }
 #ride { position: fixed; inset: 0; z-index: 1; background: #0a1020; overflow: hidden; image-rendering: pixelated; transition: opacity .25s ease-out; }
 #ride.gone { opacity: 0; pointer-events: none; }
 #ride-city, #ride-road { position: absolute; left: 0; right: 0; background-repeat: repeat-x; will-change: background-position; }
-#ride-city { bottom: 24vh; height: 56vh; background-image: url(app-game-20261210-chart1114a/loading-city.png); background-size: auto 100%; background-position: 0 100%; }
-#ride-road { bottom: 0; height: 24vh; background-image: url(app-game-20261210-chart1114a/loading-road.png); background-size: auto 100%; }
+#ride-city { bottom: 24vh; height: 56vh; background-image: url(app-game-20261211-chart1115a/loading-city.png); background-size: auto 100%; background-position: 0 100%; }
+#ride-road { bottom: 0; height: 24vh; background-image: url(app-game-20261211-chart1115a/loading-road.png); background-size: auto 100%; }
 #ride-taxi { position: absolute; bottom: 7vh; left: 0; height: 15vh; will-change: transform; transform-origin: 0 100%; }
 #ride-taxi canvas { position: relative; height: 100%; display: block; animation: ride-bump .35s steps(2) infinite; }
 #ride-trail { position: absolute; right: 92%; top: 22%; width: 34vw; height: 56%; opacity: 0; transition: opacity .12s;
@@ -296,7 +296,7 @@ html, body, canvas { -webkit-tap-highlight-color: transparent; }
 /* The streaks flare with the dash and fade by its end, even if the page's script is busy. */
 #ride.whoosh #ride-trail { animation: ride-trail 1s ease-in forwards; }
 @keyframes ride-trail { 0% { opacity: 0; } 15% { opacity: 1; } 70% { opacity: .8; } 100% { opacity: 0; } }
-@font-face { font-family: RidePixel; src: url(app-game-20261210-chart1114a/loading-font.ttf) format("truetype"); font-display: block; }
+@font-face { font-family: RidePixel; src: url(app-game-20261211-chart1115a/loading-font.ttf) format("truetype"); font-display: block; }
 #ride-text { position: absolute; left: 0; right: 0; top: 5vh; text-align: center; color: #f6d58a; font: clamp(18px, 2.6vw, 30px)/1.5 RidePixel, system-ui, sans-serif; text-shadow: 0 2px 0 #000; -webkit-font-smoothing: none; }
 /* The percentage: a big gold pixel number with a dark rim, a deeper drop
    and a soft glow; on phones it grows only moderately. */
@@ -322,12 +322,12 @@ html, body, canvas { -webkit-tap-highlight-color: transparent; }
 <div id="ride"><div id="ride-city"></div><div id="ride-road"></div>
 <div id="ride-taxi"><div id="ride-trail"></div><canvas id="ride-car" width="228" height="100"></canvas></div>
 <div id="ride-text"><span id="ride-line">차트 클럽으로 가는 중...</span><small id="ride-percent"></small></div></div>
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="./game-20261210-chart1114a.png" alt="">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="./game-20261211-chart1115a.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="./game-20261210-chart1114a.js"></script>
+		<script src="./game-20261211-chart1115a.js"></script>
 		<script>
 // Some Android drivers count unused uniform blocks against the fragment limit.
 // Godot reserves 256 vectors for globals even in 2D shaders that never read them.
@@ -356,7 +356,7 @@ html, body, canvas { -webkit-tap-highlight-color: transparent; }
   };
 })();
 
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game-20261210-chart1114a","experimentalVK":false,"fileSizes":{"game-20261210-chart1114a.pck":52000156,"game-20261210-chart1114a.wasm":39543609},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game-20261211-chart1115a","experimentalVK":false,"fileSizes":{"game-20261211-chart1115a.pck":52003372,"game-20261211-chart1115a.wasm":39543609},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -651,38 +651,33 @@ window.btcTimeZoneCountries={"Africa/Abidjan":"CI","Africa/Accra":"GH","Africa/A
   window.btcGameInput=bridge;
 })();
 
-// One explicit voice membership per game socket and map. Only the microphone track carries capture.
+// Map presence starts playback. Only an explicit microphone action opens a capture device.
 (() => {
-  let room = null, current = null, opted = false, muted = false, context = null;
+  let room = null, current = null, muted = false, context = null;
   let reconnect = 0, failures = 0, composing = false, distances = {};
   const bridge = {
     onState: null, onKey: null, keyHandled: false,
     room(base, token, user, map) {
       if (room?.user === user && room.token === token && room.map === map && room.base === base) return;
-      const stay = opted && (!room || room.user === user);
-      suspend(false);
+      suspend(!!room && room.user !== user);
       room = { base, token, user, map };
-      opted = stay;
-      if (opted) start(false);
-      else report();
+      if (!muted) start(false);
     },
     suspend,
     action(kind) {
-      if (!room) return;
+      if (!room || (kind !== 'listen' && kind !== 'mic')) return;
+      resumeAudio();
       if (kind === 'listen') {
-        muted = !muted;
+        muted = current || reconnect ? !muted : false;
+        if (muted && !current?.wantsMic) { suspend(false, true); return; }
         if (current?.master) current.master.gain.value = muted ? 0 : 1;
-        resumeAudio(); report(); return;
+        if (!current && !reconnect) { failures = 0; start(false); }
+        else report();
+        return;
       }
-      if (kind === 'join' && opted) { suspend(true, true); return; }
-      if (!current) {
-        opted = true; clearTimeout(reconnect); failures = 0;
-        start(kind === 'mic'); return;
-      }
-      if (kind === 'mic') {
-        current.wantsMic = !current.wantsMic;
-        resumeAudio(); applyMic(current);
-      }
+      if (!current) { failures = 0; start(true); return; }
+      current.wantsMic = !current.wantsMic;
+      applyMic(current);
     },
     changed() { if (current) refresh(current); },
     positions(json) {
@@ -690,20 +685,38 @@ window.btcTimeZoneCountries={"Africa/Abidjan":"CI","Africa/Accra":"GH","Africa/A
       if (current) for (const output of current.outputs.values()) volume(output);
     },
     get receiving() { return (current?.outputs.size ?? 0) > 0; },
+    speakers() {
+      const s = current;
+      if (!s?.ready || context.state !== 'running') return '[]';
+      const active = [], now = performance.now();
+      if (s.micMeter && isSpeaking(s.micMeter, now)) active.push(s.room.user);
+      if (!muted) for (const out of s.outputs.values()) {
+        if (isSpeaking(out.meter, now)) active.push(out.user);
+      }
+      return JSON.stringify(active);
+    },
     // Silence the chosen person locally as soon as the server acknowledges the preference.
     preference(user, blocked) {
       const s = current;
       if (!s) return;
-      if (blocked) for (const [id, p] of s.peers) if (p === user) dropOutput(s, id);
+      if (blocked) {
+        s.blocked.add(user);
+        for (const [id, p] of s.peers) if (p === user) dropOutput(s, id);
+      } else s.blocked.delete(user);
       refresh(s);
     },
   };
   window.btcVoice = bridge;
   function report(message = '') {
-    bridge.onState?.(current?.ready ? 'ready' : opted ? 'joining' : 'off',
-      !!current?.capture?.enabled, muted, message);
+    bridge.onState?.(current?.ready ? 'ready' : current || reconnect ? 'joining' : 'off',
+      !!current?.micMeter, muted, message, !!current?.wantsMic);
   }
   function resumeAudio() { if (context && context.state !== 'running') context.resume().catch(() => {}); }
+  function unlockAudio() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!context && Audio) context = new Audio();
+    resumeAudio();
+  }
   function apiError(code, message) { return Object.assign(new Error(message), { code }); }
   async function api(s, op, body) {
     const headers = { 'Content-Type': 'application/json', 'X-BTC-Client': 'godot' };
@@ -719,33 +732,57 @@ window.btcTimeZoneCountries={"Africa/Abidjan":"CI","Africa/Accra":"GH","Africa/A
     } finally { clearTimeout(timer); }
   }
   function check(s) { if (s !== current) throw apiError('cancelled', ''); }
-  function waitFor(s, event, done, ms, fallback) {
+  function waitFor(s, events, done, ms, fallback) {
     const pc = s.pc;
     return new Promise((resolve, reject) => {
       function finish(error) {
-        clearTimeout(timer); pc.removeEventListener(event, watch); s.stop.signal.removeEventListener('abort', cancel);
+        clearTimeout(timer);
+        for (const event of events) pc.removeEventListener(event, watch);
+        s.stop.signal.removeEventListener('abort', cancel);
         if (error) reject(error); else resolve();
       }
       const cancel = () => finish(apiError('cancelled', ''));
       const watch = () => { if (s !== current) cancel(); else if (done()) finish(); };
       const timer = setTimeout(() => finish(fallback?.() ? null : apiError('network', '음성 연결 시간이 초과됐습니다.')), ms);
-      pc.addEventListener(event, watch); s.stop.signal.addEventListener('abort', cancel); watch();
+      for (const event of events) pc.addEventListener(event, watch);
+      s.stop.signal.addEventListener('abort', cancel); watch();
     });
   }
   async function localSdp(s, answer) {
     const pc = s.pc;
     await pc.setLocalDescription(answer ? await pc.createAnswer() : await pc.createOffer());
     check(s);
-    await waitFor(s, 'icegatheringstatechange', () => pc.iceGatheringState === 'complete', 4500,
+    // A public or relayed candidate already supplies a route to the SFU. A slow
+    // second interface need not delay signalling. Keep gathering for host-only networks.
+    await waitFor(s, ['icecandidate','icegatheringstatechange'], () => pc.iceGatheringState === 'complete' ||
+      /a=candidate:[^\r\n]+ typ (srflx|relay)\b/.test(pc.localDescription.sdp), 4500,
       () => pc.localDescription?.sdp.includes('a=candidate:'));
     return pc.localDescription.sdp;
+  }
+  function meterFor(stream) {
+    const source = context.createMediaStreamSource(stream), analyser = context.createAnalyser();
+    analyser.fftSize = 2048;
+    source.connect(analyser);
+    return { source, analyser, samples: new Float32Array(analyser.fftSize), until: 0 };
+  }
+  function isSpeaking(meter, now) {
+    meter.analyser.getFloatTimeDomainData(meter.samples);
+    let energy = 0;
+    for (const sample of meter.samples) energy += sample * sample;
+    // A lower release threshold and a short hold bridge gaps between syllables.
+    const threshold = now < meter.until ? 0.010 : 0.018;
+    if (energy > meter.samples.length * threshold * threshold) meter.until = now + 260;
+    return now < meter.until;
+  }
+  function disconnectMeter(meter) {
+    meter.source.disconnect(); meter.analyser.disconnect();
   }
   function dropOutput(s, id) {
     s.peers.delete(id);
     for (const [mid, owner] of s.mids) if (owner === id) s.mids.delete(mid);
     const out = s.outputs.get(id);
     if (!out) return;
-    out.source.disconnect(); out.gain.disconnect(); out.audio.pause(); out.audio.srcObject = null;
+    disconnectMeter(out.meter); out.gain.disconnect(); out.audio.pause(); out.audio.srcObject = null;
     s.outputs.delete(id);
   }
   function volume(out) {
@@ -756,52 +793,65 @@ window.btcTimeZoneCountries={"Africa/Abidjan":"CI","Africa/Accra":"GH","Africa/A
   function receive(s, e) {
     if (s !== current) return;
     const id = s.mids.get(e.transceiver.mid), user = s.peers.get(id);
-    if (!id || !user || s.outputs.has(id)) return;
+    if (!id || !user || s.blocked.has(user) || s.outputs.has(id)) return;
     const stream = new MediaStream([e.track]);
     const audio = new Audio();
     audio.muted = true; audio.autoplay = true; audio.setAttribute('playsinline', '');
     audio.srcObject = stream; audio.play().catch(() => {});
-    const source = context.createMediaStreamSource(stream), gain = context.createGain();
-    gain.gain.value = 0.3; source.connect(gain); gain.connect(s.master);
-    const out = { source, gain, audio, user };
+    const meter = meterFor(stream), gain = context.createGain();
+    gain.gain.value = 0.3; meter.analyser.connect(gain); gain.connect(s.master);
+    const out = { meter, gain, audio, user };
     s.outputs.set(id, out); volume(out);
+  }
+  function stopCapture(s) {
+    if (s.capture) { s.capture.enabled = false; s.capture.stop(); s.capture = null; }
+    if (s.micMeter) { disconnectMeter(s.micMeter); s.micMeter = null; }
   }
   function stopSession(s) {
     s.stop.abort(); clearTimeout(s.refreshTimer); clearTimeout(s.disconnectTimer);
-    if (s.capture) { s.capture.enabled = false; s.capture.stop(); }
+    stopCapture(s); s.resolveReady();
     s.silence?.stop(); s.silentTrack?.stop(); s.pc?.close();
     for (const id of [...s.outputs.keys()]) dropOutput(s, id);
     s.master?.disconnect(); s.silence?.disconnect();
     if (s.id) api(s.room, 'leave', { id: s.id }).catch(() => {});
   }
   function suspend(reset = false, keepRoom = false) {
-    clearTimeout(reconnect);
+    clearTimeout(reconnect); reconnect = 0; failures = 0;
     const previous = current; current = null;
     if (previous) stopSession(previous);
     if (!keepRoom) room = null;
     distances = {};
-    if (reset) { opted = false; muted = false; failures = 0; }
-    if (!opted && context) { context.close().catch(() => {}); context = null; }
+    if (reset) {
+      muted = false;
+      // Keep the playback context unlocked by the game-entry gesture across login changes.
+      if (context?.state === 'running') context.suspend().catch(() => {});
+    }
     report();
   }
   function failed(s, error) {
     if (s !== current) return;
-    const retry = opted && room && !document.hidden && ++failures <= 3 &&
-      ['voice_busy','voice_session','voice_presence','voice_upstream','network'].includes(error.code);
+    ++failures;
+    let delay = 0;
+    if (!muted && room && !document.hidden) {
+      if (error.code === 'voice_full' || error.code === 'voice_rate') delay = 60000 + Math.random() * 5000;
+      else if (failures <= 3 && ['voice_busy','voice_session','voice_presence','voice_upstream','network'].includes(error.code)) delay = failures * 2500;
+    }
     current = null; stopSession(s);
-    if (retry) reconnect = setTimeout(() => { if (room && opted && !current) start(false); }, failures * 2500);
-    else { opted = false; if (context) { context.close().catch(() => {}); context = null; } }
-    report(retry ? '' : error.code ? error.message : '음성 연결에 실패했습니다. 다시 참가해 주세요.');
+    if (delay) {
+      reconnect = setTimeout(() => start(false), delay);
+      report(error.code === 'voice_full' && failures === 1 ? '음성이 만원입니다. 자리가 나면 자동으로 다시 연결합니다.' : '');
+    } else report(error.code ? error.message : '음성 연결에 실패했습니다. 헤드폰을 눌러 다시 연결해 주세요.');
   }
   async function applyMic(s) {
     if (!s.wantsMic) {
       ++s.micRequest;
-      if (s.capture) { s.capture.enabled = false; s.capture.stop(); s.capture = null; }
+      if (muted) { suspend(false, true); return; }
+      stopCapture(s);
       if (s.ready) s.sender.replaceTrack(s.silentTrack).catch(e => failed(s, e));
       report(); return;
     }
-    if (!s.ready || s.capture) return;
     const request = ++s.micRequest;
+    report();
     let track;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
@@ -811,24 +861,28 @@ window.btcTimeZoneCountries={"Africa/Abidjan":"CI","Africa/Accra":"GH","Africa/A
       // Set it before awaiting so T, tab hiding and room changes can stop capture immediately.
       s.capture = track;
       track.onended = () => { if (current === s && s.capture === track) { s.wantsMic = false; applyMic(s); } };
+      if (!s.ready) await s.whenReady;
+      if (s !== current || request !== s.micRequest || !s.wantsMic) return;
       await s.sender.replaceTrack(track);
-      if (s === current && request === s.micRequest) report();
+      if (s === current && request === s.micRequest) { s.micMeter = meterFor(stream); report(); }
     } catch {
       track?.stop();
       if (s !== current || request !== s.micRequest) return;
-      s.wantsMic = false; s.capture = null;
+      s.wantsMic = false; stopCapture(s);
+      if (muted) suspend(false, true);
       report('마이크를 켤 수 없습니다. 브라우저의 마이크 권한과 입력 장치를 확인해 주세요.');
     }
   }
-  function refresh(s) {
-    s.dirty = true;
+  function refresh(s, readyPeers) {
+    if (!readyPeers) s.dirty = true;
     if (!s.ready || s.refreshing) return;
     s.refreshing = true;
     (async () => {
-      while (s === current && s.dirty) {
-        s.dirty = false;
-        const state = await api(s.room, 'peers', { id: s.id }); check(s);
-        const roster = new Map(state.peers.map(p => [p.id, p]));
+      while (s === current && (readyPeers || s.dirty)) {
+        if (!readyPeers) s.dirty = false;
+        const peers = readyPeers ?? (await api(s.room, 'peers', { id: s.id })).peers; check(s);
+        readyPeers = null;
+        const roster = new Map(peers.filter(p => !s.blocked.has(p.user_id)).map(p => [p.id, p]));
         for (const id of s.peers.keys()) {
           const peer = roster.get(id);
           // A fast block and unblock can both arrive before the next roster read.
@@ -837,7 +891,10 @@ window.btcTimeZoneCountries={"Africa/Abidjan":"CI","Africa/Accra":"GH","Africa/A
         const add = [...roster.keys()].filter(id => !s.peers.has(id));
         if (!add.length) continue;
         const result = await api(s.room, 'subscribe', { id: s.id, peers: add }); check(s);
-        for (const track of result.tracks) { s.mids.set(track.mid, track.id); s.peers.set(track.id, track.user_id); }
+        for (const track of result.tracks) {
+          if (s.blocked.has(track.user_id)) continue;
+          s.mids.set(track.mid, track.id); s.peers.set(track.id, track.user_id);
+        }
         if (result.sessionDescription) {
           await s.pc.setRemoteDescription(result.sessionDescription); check(s);
           const sdp = await localSdp(s, true); check(s);
@@ -872,15 +929,15 @@ window.btcTimeZoneCountries={"Africa/Abidjan":"CI","Africa/Accra":"GH","Africa/A
   }
   async function start(mic) {
     if (!room || document.hidden || current) return;
-    const s = { room, wantsMic: mic, micRequest: 0, ready: false, stop: new AbortController(), peers: new Map(), mids: new Map(), outputs: new Map() };
+    clearTimeout(reconnect); reconnect = 0;
+    const s = { room, wantsMic: mic, micRequest: 0, ready: false, stop: new AbortController(), peers: new Map(), mids: new Map(), outputs: new Map(), blocked: new Set() };
+    s.whenReady = new Promise(resolve => { s.resolveReady = resolve; });
     current = s; report();
     try {
       if (!window.RTCPeerConnection || !navigator.mediaDevices || !(window.AudioContext || window.webkitAudioContext))
         throw apiError('unsupported', '이 브라우저에서 음성 채팅을 사용할 수 없습니다.');
-      context ??= new (window.AudioContext || window.webkitAudioContext)();
-      resumeAudio();
-      const status = await api(s.room, 'status'); check(s);
-      if (!status.accepting) throw apiError('unavailable', status.enabled ? '지금은 음성 참가가 어렵습니다. 잠시 뒤 다시 시도해 주세요.' : '음성 중계 서버가 준비 중입니다.');
+      unlockAudio();
+      if (mic) applyMic(s);
       const pc = s.pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] });
       s.master = context.createGain(); s.master.gain.value = muted ? 0 : 1; s.master.connect(context.destination);
       // A silent Opus publication establishes the transport without opening the user's microphone.
@@ -902,14 +959,17 @@ window.btcTimeZoneCountries={"Africa/Abidjan":"CI","Africa/Accra":"GH","Africa/A
       if (s !== current) { api(s.room, 'leave', { id: joined.id }).catch(() => {}); return; }
       s.id = joined.id;
       await pc.setRemoteDescription(joined.sessionDescription); check(s);
-      await waitFor(s, 'connectionstatechange', () => pc.connectionState === 'connected', 16000);
-      await api(s.room, 'ready', { id: s.id }); check(s);
-      s.ready = true; failures = 0; report(); applyMic(s); refresh(s);
+      await waitFor(s, ['connectionstatechange'], () => pc.connectionState === 'connected', 16000);
+      s.dirty = false;
+      const joinedRoom = await api(s.room, 'ready', { id: s.id }); check(s);
+      s.ready = true; failures = 0; s.resolveReady(); report(); refresh(s, joinedRoom.peers);
     } catch (error) { failed(s, error); }
   }
   window.addEventListener('pagehide', () => suspend(false));
   document.addEventListener('visibilitychange', () => { if (document.hidden) suspend(false); });
-  window.addEventListener('pointerdown', () => { if (current) resumeAudio(); }, true);
+  // Unlock playback on the normal game-entry gesture, including on touch devices.
+  window.addEventListener('pointerup', unlockAudio, true);
+  window.addEventListener('keydown', unlockAudio, true);
   window.addEventListener('compositionstart', () => { composing = true; }, true);
   window.addEventListener('compositionend', () => { composing = false; }, true);
   window.addEventListener('blur', () => { composing = false; });
@@ -939,12 +999,12 @@ window.btcTimeZoneCountries={"Africa/Abidjan":"CI","Africa/Accra":"GH","Africa/A
 	// Tile widths come from the pictures' proportions at their drawn height.
 	const ratios = { city: 0, road: 0 };
 	const measure = (name, url) => { const image = new Image(); image.onload = () => { ratios[name] = image.width / image.height; }; image.src = url; };
-	measure('city', 'app-game-20261210-chart1114a/loading-city.png'); measure('road', 'app-game-20261210-chart1114a/loading-road.png');
+	measure('city', 'app-game-20261211-chart1115a/loading-city.png'); measure('road', 'app-game-20261211-chart1115a/loading-road.png');
 	// A different ride each visit: the cab, or a tinted car in two layers.
 	const rides = [['taxi'], ['taxi'], ['sedan', 'c8ccd4', '8a2a2a', '2c4a86', '3f6b4d', 'a8632c'], ['luxury', '16181f', 'd9dce2', '1d2a4d', '5a1620'],
 		['coupe', 'e02622', 'f7c928', 'ff7a1a', '2f6fe0', '7ad63c'], ['wedge', 'e02622', 'f7c928', '9a34c8', 'f2f2f4', '18c7c2']];
 	const choice = rides[Math.floor(Math.random() * rides.length)], pen = document.getElementById('ride-car').getContext('2d');
-	const picture = name => new Promise(done => { const image = new Image(); image.onload = () => done(image); image.src = 'app-game-20261210-chart1114a/loading-' + name + '.png'; });
+	const picture = name => new Promise(done => { const image = new Image(); image.onload = () => done(image); image.src = 'app-game-20261211-chart1115a/loading-' + name + '.png'; });
 	if (choice.length === 1) picture('taxi').then(image => pen.drawImage(image, 0, 0));
 	else Promise.all([picture(choice[0] + '-paint'), picture(choice[0] + '-trim')]).then(([paint, trim]) => {
 		pen.drawImage(paint, 0, 0);
