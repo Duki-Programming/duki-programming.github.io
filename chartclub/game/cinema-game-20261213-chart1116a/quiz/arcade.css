@@ -1,0 +1,159 @@
+:root {
+  --bg: #10171f;
+  --panel: #182430;
+  --line: #304051;
+  --text: #ecf3f8;
+  --sub: #a2b4c5;
+  --mint: #67dfb6;
+  --red: #f28591;
+  --loss-text: #ff8c98;
+  --gap: clamp(10px, 1.2vw, 18px);
+  --top: 48px;
+  --ranks: clamp(258px, 23vw, 340px);
+  font-family: "Galmuri9", sans-serif;
+}
+body { overflow: hidden; }
+nav, #ranking .league, .rank-toggle { display: none; }
+button, select, summary { cursor: pointer; }
+button:not(:disabled):hover { filter: brightness(1.22); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--mint); }
+:root[data-screen="quiz"] main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ranks);
+  max-width: none;
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#quiz, #quiz.answering {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: var(--top) minmax(0, 1fr) auto;
+  grid-template-areas: "heading stats stats" "chart chart chart" "trade trade history";
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 8px var(--gap) 14px;
+}
+#quiz .heading, #ranking .heading {
+  margin: 0;
+  justify-content: start;
+  align-items: center;
+  gap: 14px;
+}
+#quiz .heading { grid-area: heading; }
+.heading h1 { font-size: 21px; white-space: nowrap; }
+#quiz h1::before {
+  content: ""; display: inline-block; width: 5px; height: 13px;
+  margin: 0 22px 0 1px; background: #55d6ab;
+  box-shadow: 7px 4px #f28591, 14px -4px #55d6ab;
+}
+.guest-caption { color: var(--sub); font-size: 12px; }
+#quiz .stats, #quiz.answering .stats {
+  grid-area: stats; display: flex; justify-content: end; align-items: center;
+  gap: var(--gap); margin: 0; min-width: 0;
+}
+#quiz .stats > div { display: flex; align-items: baseline; gap: 8px; }
+#quiz #balance { font-size: clamp(18px,1.6vw,24px); }
+#quiz .return-rate { font-size: 14px; }
+#quiz .progress { font-size: 17px; white-space: nowrap; }
+#quiz .right { padding-left: var(--gap); border-left: 1px solid var(--line); }
+#question-card, #completed-review, #quiz-unavailable {
+  grid-area: chart; min-width: 0; min-height: 0; margin: 0;
+  background: var(--bg); border-radius: 8px;
+}
+#quiz .charthead, #quiz .chartfoot {
+  padding: 7px 12px; background: #16212d;
+}
+#quiz .charthead { border-bottom: 1px solid var(--line); }
+#quiz .chartfoot { border-top: 1px solid var(--line); font-size: 12px; }
+#quiz .tools button, #ranking button, #ranking select, #quiz .league button, #history { border-radius: 6px; }
+#quiz .tools button { font-size: 14px; padding: 4px 13px; }
+#quiz .tools button:hover, #history:hover, .rank-toggle:hover { border-color: var(--mint); }
+#quiz .choices button, #quiz .wheel-picker { border-radius: 6px; }
+#quiz .wheel-picker { background: #101a24; font-size: 14px; }
+#quiz .choices { justify-content: start; grid-template-columns: repeat(2,minmax(64px,132px)) minmax(54px,86px); }
+.choices [data-side="long"], .primary, #quiz .league button.active, #periods button.active { background: #55d6ab; color: #0c2825; }
+.choices [data-side="short"] { background: #f28591; color: #36191e; }
+#choice { grid-area: trade; display: flex; align-items: center; gap: 14px; }
+.trade-row { flex: 1; align-items: center; }
+.multiplier { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+#choice .terms { display: grid; justify-items: end; gap: 2px; }
+#choice #rules { padding: 0; }
+#quiz #history { grid-area: history; align-self: center; width: auto; height: 44px; margin: 0; text-align: center; }
+#quiz:not(.answering) #history { grid-column: 1 / -1; justify-self: end; }
+#completed-review { overflow-y: auto; }
+#ranking {
+  min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px;
+  padding: 8px var(--gap) 0; background: #141f2a; border-left: 1px solid var(--line);
+}
+#ranking .heading { flex: 0 0 var(--top); }
+#ranking .filters { gap: 6px; margin: 0; flex-wrap: wrap; }
+#ranking .filters button { padding: 5px clamp(6px,.6vw,9px); }
+#scope { padding: 3px; font-size: 14px; }
+#rank-list { overflow: auto; overscroll-behavior: contain; margin: 2px 0 0; padding-bottom: 10px; }
+#rank-list .row { gap: 8px; padding: 12px 8px; }
+#rank-list strong { white-space: nowrap; font-size: 14px; }
+#rank-list .empty { font-size: 14px; line-height: 1.9; }
+.arcade-close, .rank-toggle {
+  width: 36px; height: 36px; padding: 0; border: 1px solid var(--line);
+  border-radius: 7px; background: var(--panel); color: var(--text);
+}
+.arcade-close {
+  position: fixed; right: calc(var(--gap) + env(safe-area-inset-right));
+  top: calc(8px + var(--top)/2 - 18px + env(safe-area-inset-top));
+  display: grid; place-content: center; font: 25px/1 sans-serif;
+}
+#sheet { margin: auto; inset: 0; max-height: 94dvh; border-radius: 10px; }
+#sheet:has(.quiz-review) { width: min(94vw,1150px); max-width: none; }
+#sheet .review-canvas, #completed-review .review-canvas { height: clamp(160px,49vh,590px) !important; }
+@media (max-width: 1230px) {
+  #quiz .stats small { display: none; }
+  #quiz .heading { gap: 8px; }
+  .guest-caption { display: none; }
+}
+@media (max-width: 990px) {
+  #choice .terms span { display: none; }
+  #choice .terms button { white-space: nowrap; }
+  .multiplier { display: grid; gap: 0; font-size: 11px; }
+  #quiz .heading h1, #ranking .heading h1 { font-size: 18px; }
+  #quiz .league button { padding: 2px 9px; }
+  #quiz .return-rate { font-size: 12px; }
+  #quiz .right { padding: 0; border: 0; }
+  #quiz .stats { gap: 6px; }
+  #quiz #balance, #quiz .progress { font-size: 15px; }
+}
+@media (max-width: 850px) {
+  :root[data-screen="quiz"] main { grid-template-columns: minmax(0,1fr); }
+  .rank-toggle { display: block; width: auto; padding: 2px 8px; font-size: 13px; }
+  #quiz .heading { padding-right: 44px; }
+  #ranking { display: none; position: fixed; inset: calc(var(--top) + 12px + env(safe-area-inset-top)) 0 0 auto; width: min(100vw,350px); z-index: 5; box-shadow: -10px 12px 32px #02070d88; }
+  .show-ranks #ranking { display: flex; }
+  #quiz, #quiz.answering { grid-template-rows: var(--top) auto minmax(0, 1fr) auto; grid-template-areas: "heading heading heading" "stats stats stats" "chart chart chart" "trade trade history"; }
+  #quiz .stats, #quiz.answering .stats { justify-content: space-between; }
+  #quiz .league { margin-left: auto; }
+  #quiz .stats small { display: block; }
+}
+@media (max-width: 560px) {
+  #quiz, #quiz.answering { grid-template-rows: var(--top) auto minmax(0, 1fr) auto auto; grid-template-areas: "heading heading heading" "stats stats stats" "chart chart chart" "trade trade trade" "history history history"; padding-bottom: 6px; gap: 6px; }
+  #quiz .stats small, #quiz h1::before, #chart-name { display: none; }
+  #quiz .tools button { padding: 4px 7px; font-size: 12px; }
+  #quiz .charthead, #quiz .chartfoot { padding: 4px; font-size: 10px; }
+  #choice, #choice .trade-row { gap: 6px; }
+  #quiz #history { height: 38px; width: 100%; padding: 3px; }
+  #quiz .league button, .rank-toggle { padding: 2px 6px; }
+  #quiz .choices button { font-size: 15px; }
+  #quiz .choices { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (max-height: 520px) and (min-width: 561px) {
+  :root { --top: 38px; }
+  #quiz, #quiz.answering { grid-template-rows: var(--top) minmax(0, 1fr) auto; gap: 5px; padding-bottom: 5px; grid-template-areas: "heading stats stats" "chart chart chart" "trade trade history"; }
+  #quiz .stats, #quiz.answering .stats { justify-content: end; padding-right: 40px; }
+  #quiz .stats small, #quiz h1::before, #choice .terms span { display: none; }
+  #quiz .heading { padding-right: 0; }
+  #quiz .charthead { padding: 2px 6px; }
+  #quiz .chartfoot { padding: 2px 6px; font-size: 10px; }
+  .multiplier { display: flex; gap: 6px; }
+}

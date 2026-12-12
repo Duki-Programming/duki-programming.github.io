@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko" data-screen="quiz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <meta name="theme-color" content="#101b1b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>차트클럽 라운지</title>
+    <link rel="preload" href="fonts/Galmuri9.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../lightweight-charts.js"></script>
+    <link rel="stylesheet" href="arcade.css">
+    <script type="module" src="start.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span
+        ><strong>차트클럽 라운지</strong>
+        <div class="header-actions">
+          <button class="round" id="bell" aria-label="알림"><span data-icon="bell"></span></button
+          ><button class="round" id="account" aria-label="계정 및 설정">
+            <span data-icon="user"></span>
+          </button>
+        </div>
+      </header>
+      <section id="quiz" class="tab game-font">
+        <div class="heading">
+          <h1>차트 퀴즈</h1>
+          <div class="league" aria-label="퀴즈 리그">
+            <button data-league="coin">코인</button><button data-league="stock">주식</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div><small>모의 자산</small><strong id="balance">$1,000.00</strong></div>
+          <div class="right">
+            <small id="quiz-date">오늘의 문제</small
+            ><strong class="progress" id="progress">— / 5</strong>
+          </div>
+        </div>
+        <p id="quiz-unavailable" role="status" hidden>오늘은 검증된 문제가 준비되지 않았습니다.</p>
+        <div id="question-card" class="chartcard">
+          <div class="charthead">
+            <div class="chart-context">
+              <strong id="chart-name">오늘의 차트</strong>
+              <button id="quiz-period" class="wheel-picker" type="button" role="combobox" aria-label="문제 차트 봉 간격" aria-haspopup="listbox" aria-expanded="false" disabled></button>
+            </div>
+            <div class="tools">
+              <button id="drawing" aria-label="추세선과 피보나치">그리기</button
+              ><button id="indicators" aria-label="보조지표 설정">지표</button
+              ><button id="reset-chart" aria-label="차트 확대 초기화">맞춤</button>
+            </div>
+          </div>
+          <div id="chart"></div>
+          <div class="chartfoot">
+            <span id="ohlc">차트를 불러오는 중…</span
+            ><a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a>
+          </div>
+        </div>
+        <section id="completed-review" class="chartcard" aria-labelledby="quiz-result" hidden>
+          <h2 id="quiz-result"></h2>
+          <div id="completed-body"></div>
+        </section>
+        <div id="choice">
+          <div class="trade-row">
+            <div class="multiplier">
+              <span>배율</span>
+              <button id="multiplier" class="wheel-picker" type="button" role="combobox" aria-label="배율" aria-haspopup="listbox" aria-expanded="false">1배</button>
+            </div>
+            <div class="choices">
+              <button data-side="long">↗ 롱</button><button data-side="short">↘ 숏</button
+              ><button data-side="skip">스킵</button>
+            </div>
+          </div>
+          <div class="terms"><span>익절 +5% · 손절 −5%</span><button id="rules">채점 규칙</button></div>
+        </div>
+        <button class="row-link" id="history">참여 기록과 차트 복기 <b>›</b></button>
+      </section>
+      <section id="friends" class="tab" hidden>
+        <div class="heading">
+          <h1>친구</h1>
+          <button id="add-friend" class="pill">친구 추가</button>
+        </div>
+        <div id="friend-list" class="list"></div>
+      </section>
+      <section id="ranking" class="tab game-font" hidden>
+        <div class="heading">
+          <h1>순위</h1>
+          <div class="league" aria-label="순위 리그">
+            <button data-league="coin">코인</button><button data-league="stock">주식</button>
+          </div>
+        </div>
+        <div class="filters">
+          <div id="periods"></div>
+          <select id="scope" aria-label="순위 범위">
+            <option value="all">전체</option>
+            <option value="friends">친구</option>
+          </select>
+        </div>
+        <div id="rank-list" class="list"></div>
+      </section>
+      <nav aria-label="하단 메뉴">
+        <button data-tab="friends"><span data-icon="friends"></span>친구</button
+        ><button data-tab="quiz" class="active"><span data-icon="chart"></span>차트 퀴즈</button
+        ><button data-tab="ranking"><span data-icon="rank"></span>순위</button>
+      </nav>
+      <dialog id="sheet">
+        <div class="sheet-head">
+          <h2></h2>
+          <button class="round" id="close" aria-label="닫기">×</button>
+        </div>
+        <div id="sheet-body"></div>
+      </dialog>
+      <template id="quiz-review">
+        <article class="quiz-review">
+          <p class="review-entry"></p>
+          <div class="review-charthead">
+            <div class="review-tabs" role="group" aria-label="복기 차트">
+              <button type="button" data-view="problem" aria-pressed="false">문제 차트</button>
+              <button type="button" data-view="answer" aria-pressed="true">정답 차트</button>
+            </div>
+            <button class="wheel-picker" type="button" role="combobox" aria-label="복기 차트 봉 간격" aria-haspopup="listbox" aria-expanded="false" disabled></button>
+          </div>
+          <small class="frame-status" role="status" hidden></small>
+          <section aria-label="문제 차트" data-pane="problem" hidden>
+            <div class="review-canvas"></div><small class="review-quote"></small>
+          </section>
+          <section aria-label="정답 차트" data-pane="answer">
+            <div class="review-plot">
+              <div class="review-canvas"></div>
+              <strong class="review-badge" role="status" hidden></strong>
+            </div>
+            <small class="review-quote"></small>
+            <div class="review-result" aria-live="polite"></div>
+          </section>
+          <div class="actions">
+            <button type="button" class="secondary" data-action="list">목록으로</button>
+            <button type="button" class="secondary" data-action="play">다시 재생</button>
+          </div>
+        </article>
+      </template>
+      <div id="feedback" role="status" aria-live="polite" hidden></div>
+    </main>
+  </body>
+</html>
