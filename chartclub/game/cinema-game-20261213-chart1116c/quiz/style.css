@@ -160,27 +160,10 @@ nav svg {
   height: 20px;
 }
 .brandmark {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  width: 32px;
-  height: 32px;
+  background: url("./icon-192.png") center / cover;
+  width: 36px;
+  height: 36px;
   border-radius: 9px;
-  background: #a9efc5;
-  justify-content: center;
-}
-.brandmark i {
-  width: 4px;
-  height: 12px;
-  display: block;
-  background: #16382c;
-  border-radius: 1px;
-}
-.brandmark i:first-child {
-  transform: translateY(4px);
-}
-.brandmark i:last-child {
-  transform: translateY(-4px);
 }
 .heading {
   margin: 22px 0 16px;
@@ -224,12 +207,10 @@ nav svg {
   letter-spacing: -0.05em;
   line-height: 1.3;
 }
-.right {
-  text-align: right;
-}
-.stats .progress {
-  font-size: 20px;
-  letter-spacing: 0;
+#quiz-date { text-align: right; }
+.progress {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   color: var(--mint);
 }
 .game-font .heading h1,
@@ -569,6 +550,43 @@ dialog > #feedback {
   gap: 8px;
 }
 .review-charthead .review-tabs { flex: 1; }
+#question-card, .quiz-review { container-type: inline-size; }
+.period-buttons { display: none; }
+@media (min-width: 900px), (pointer: fine) {
+  #sheet:has(.quiz-review) { width: min(94vw, 760px); }
+  @container (min-width: 565px) {
+    .chart-context .wheel-picker, .review-charthead .wheel-picker { display: none; }
+    .period-buttons {
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      gap: 2px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+    .period-buttons button {
+      padding: 4px clamp(4px, 1cqi, 12px);
+      white-space: nowrap;
+      min-height: 30px;
+      border-radius: 4px;
+      color: var(--sub);
+      font-size: clamp(12px, 1.75cqi, 14px);
+    }
+    .period-buttons button:hover { color: var(--text); background: var(--panel); }
+    .period-buttons button[aria-pressed="true"] { background: var(--mint); color: var(--bg); }
+    .review-charthead .review-tabs { max-width: 260px; }
+    .review-charthead { justify-content: space-between; }
+  }
+}
+@container (max-width: 699px) { #chart-name { display: none; } }
+@container (max-width: 360px) {
+  #quiz .charthead { padding-inline: 5px; gap: 4px; }
+  .chart-context { gap: 4px; }
+  #quiz .tools button { padding-inline: 5px; }
+  #quiz .progress { font-size: 12px; }
+  .review-tabs button { font-size: 12px; }
+}
 .wheel-picker, .wheel-menu {
   border: 1px solid var(--line);
   background: var(--bg);
@@ -636,10 +654,43 @@ dialog > #feedback {
 @media (prefers-reduced-motion: reduce) { .wheel-menu { animation: none; } }
 @media (pointer: coarse) { .wheel-picker { min-height: 44px; } }
 #completed-review { padding: 12px; }
-#quiz-result {
-  margin: 0 0 8px;
-  font-size: 16px;
+.completed-head, .review-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
+.completed-head { justify-content: space-between; margin-bottom: 8px; }
+#quiz-result { margin: 0; font-size: clamp(13px, 4vw, 17px); }
+.review-nav button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.review-nav button:disabled { cursor: default; opacity: .35; }
+.review-nav button:enabled:hover { color: var(--mint); border-color: currentColor; }
+.review-nav button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: translateX(-2px) rotate(45deg);
+}
+#review-prev::before { transform: translateX(2px) rotate(-135deg); }
+#review-number { min-width: 3ch; color: var(--mint); text-align: center; }
+.review-symbol {
+  display: block;
+  margin-bottom: 6px;
+  color: #ffac52;
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 700;
+  text-shadow: 1px 0 currentColor;
+}
+:root.light .review-symbol { color: #a74700; }
 .review-tabs button {
   padding: 9px 4px;
   color: var(--sub);
@@ -686,6 +737,9 @@ dialog > #feedback {
   text-align: left;
 }
 .review-history [aria-current="true"] { border-color: var(--mint); }
+.notice-row { text-align: left; overflow-wrap: anywhere; }
+.notice-row small { display: block; margin-top: 3px; }
+.notice-row[aria-current="true"] { border-color: var(--mint); }
 details {
   border-bottom: 1px solid var(--line);
   padding: 7px 0;
@@ -757,7 +811,6 @@ summary {
   }
   #quiz.answering #balance { font-size: clamp(17px, 2.7vw, 24px); }
   #quiz.answering .stats .return-rate, #quiz.answering .stats small { font-size: 11px; }
-  #quiz.answering .stats .progress { font-size: 14px; }
   #quiz.answering #question-card { grid-area: chart; }
   #quiz.answering .charthead { padding: 4px 8px; }
   #quiz.answering .chartfoot { padding: 3px 8px; }

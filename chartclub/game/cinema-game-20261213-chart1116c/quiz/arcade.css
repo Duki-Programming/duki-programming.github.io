@@ -59,7 +59,7 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--mint); }
 #quiz #balance { font-size: clamp(18px,1.6vw,24px); }
 #quiz .return-rate { font-size: 14px; }
 #quiz .progress { font-size: 17px; white-space: nowrap; }
-#quiz .right { padding-left: var(--gap); border-left: 1px solid var(--line); }
+#quiz-date { padding-left: var(--gap); border-left: 1px solid var(--line); }
 #question-card, #completed-review, #quiz-unavailable {
   grid-area: chart; min-width: 0; min-height: 0; margin: 0;
   background: var(--bg); border-radius: 8px;
@@ -84,7 +84,19 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--mint); }
 #choice #rules { padding: 0; }
 #quiz #history { grid-area: history; align-self: center; width: auto; height: 44px; margin: 0; text-align: center; }
 #quiz:not(.answering) #history { grid-column: 1 / -1; justify-self: end; }
-#completed-review { overflow-y: auto; }
+#completed-review { overflow-y: auto; display: flex; flex-direction: column; }
+#completed-body, #completed-review .quiz-review, #completed-review [data-pane] {
+  display: flex; flex-direction: column; flex: 1 0 auto;
+}
+#completed-review .review-plot { flex: 1 0 170px; }
+#completed-review .review-canvas { position: absolute; inset: 0; height: 100% !important; }
+@container (min-width: 565px) {
+  #quiz .tools button { padding-inline: clamp(6px, 1.3cqi, 13px); }
+  #completed-review .review-entry { padding-right: 110px; min-height: 30px; line-height: 30px; }
+  #completed-review .actions { position: absolute; top: 0; right: 0; }
+  #completed-review .actions button { padding: 3px 10px; font-size: 14px; }
+}
+#completed-review .quiz-review { position: relative; gap: 6px; }
 #ranking {
   min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px;
   padding: 8px var(--gap) 0; background: #141f2a; border-left: 1px solid var(--line);
@@ -108,7 +120,7 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--mint); }
 }
 #sheet { margin: auto; inset: 0; max-height: 94dvh; border-radius: 10px; }
 #sheet:has(.quiz-review) { width: min(94vw,1150px); max-width: none; }
-#sheet .review-canvas, #completed-review .review-canvas { height: clamp(160px,49vh,590px) !important; }
+#sheet .review-canvas { height: clamp(160px,49vh,590px) !important; }
 @media (max-width: 1230px) {
   #quiz .stats small { display: none; }
   #quiz .heading { gap: 8px; }
@@ -121,7 +133,7 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--mint); }
   #quiz .heading h1, #ranking .heading h1 { font-size: 18px; }
   #quiz .league button { padding: 2px 9px; }
   #quiz .return-rate { font-size: 12px; }
-  #quiz .right { padding: 0; border: 0; }
+  #quiz-date { padding: 0; border: 0; }
   #quiz .stats { gap: 6px; }
   #quiz #balance, #quiz .progress { font-size: 15px; }
 }

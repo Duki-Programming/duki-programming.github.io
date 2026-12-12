@@ -16,7 +16,7 @@ export function setupWheelPicker(button, { values, formatValue, change, onOpenCh
   arrows.className = "wheel-arrows";
   arrows.setAttribute("aria-hidden", "true");
   button.replaceChildren(value, arrows);
-  let current, menu, listeners, gesture, wheelTimer, position = 0;
+  let current, menu, listeners, gesture, position = 0;
 
   function preview(next, tick = true) {
     const previous = Math.round(position);
@@ -42,7 +42,6 @@ export function setupWheelPicker(button, { values, formatValue, change, onOpenCh
   function close() {
     if (!menu) return;
     listeners.abort();
-    clearTimeout(wheelTimer);
     const held = gesture;
     gesture = undefined;
     if (held?.target.hasPointerCapture(held.id)) held.target.releasePointerCapture(held.id);
@@ -55,6 +54,7 @@ export function setupWheelPicker(button, { values, formatValue, change, onOpenCh
     onOpenChange?.(false);
   }
   function commit(index = Math.round(position)) {
+    if (!menu || gesture) return;
     const choice = values[index];
     if (index !== Math.round(position)) feedback("step");
     close();
@@ -114,7 +114,6 @@ export function setupWheelPicker(button, { values, formatValue, change, onOpenCh
   function startDrag(e) {
     if (button.disabled || !e.isPrimary || e.button !== 0 || gesture) return;
     e.preventDefault();
-    clearTimeout(wheelTimer);
     const wasOpen = !!menu, option = e.target.closest("[role=option]");
     button.focus({ preventScroll: true });
     open();
@@ -140,7 +139,7 @@ export function setupWheelPicker(button, { values, formatValue, change, onOpenCh
     moveDrag(e);
     const held = gesture;
     gesture = undefined;
-    if (held.moved) commit();
+    if (held.moved || held.scrolled) commit();
     else if (held.option !== undefined) commit(held.option);
     else if (held.wasOpen || e.timeStamp - held.time >= 350) commit();
   }
@@ -150,10 +149,15 @@ export function setupWheelPicker(button, { values, formatValue, change, onOpenCh
   function scrollWheel(e) {
     if (!menu) return;
     e.preventDefault();
+    if (!e.deltaY) return;
+    // A pause in wheel events isn't a release. Without a held pointer, confirm by tap or Enter.
     const delta = e.deltaMode === 0 ? e.deltaY / rowHeight : e.deltaY;
+    const before = position;
     preview(position + clamp(delta, -1, 1));
-    clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(commit, 180);
+    if (gesture) {
+      gesture.start += position - before;
+      gesture.scrolled = true;
+    }
   }
   button.onpointerdown = startDrag;
   button.onpointermove = moveDrag;
@@ -167,8 +171,8 @@ export function setupWheelPicker(button, { values, formatValue, change, onOpenCh
     if (e.key === "Escape" && !menu) return;
     e.preventDefault();
     e.stopPropagation();
-    clearTimeout(wheelTimer);
     if (e.key === "Escape") close();
+    else if (gesture) return;
     else if (e.key === "Enter" || e.key === " ") menu ? commit() : open();
     else {
       open();

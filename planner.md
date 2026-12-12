@@ -10,11 +10,12 @@ published: false
 
 ### 한 일
 
+- [x] 걸을 때 보이는 바닥과 배경 떨림을 줄이고 1층 차트 퀴즈 오락기를 옆 장롱과 정렬했다. 옥상 마천루의 불빛을 추가하고 진입·비웃기 감정표현을 다듬었다.
 - [x] 퀴즈 완료 후 문제 이동, 정답 종목명, 이더리움 문제와 봉 간격 버튼을 추가했다. 배율 선택과 플레이어·직원 충돌도 수정했다.
 
 ### 배포 상태
 
-- [웹 게임](https://duki-programming.github.io/chartclub/game/)의 최신 빌드는 `chart1116b`이고 직전 빌드 `chart1116a`도 보존한다.
+- [웹 게임](https://duki-programming.github.io/chartclub/game/)의 최신 빌드는 `chart1116c`이고 직전 빌드 `chart1116b`도 보존한다.
 
 ## 2026-11-25 (안드로이드 앱 1.1.2)
 

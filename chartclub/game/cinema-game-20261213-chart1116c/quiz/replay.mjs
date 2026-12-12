@@ -1,6 +1,5 @@
 import { QuizChart } from "./chart.mjs";
-import { appendCandle, nativeFrame, periodName, periods } from "./timeframes.mjs";
-import { setupWheelPicker } from "./wheel-picker.mjs";
+import { appendCandle, nativeFrame, periodName, setupPeriodPicker } from "./timeframes.mjs";
 import { balanceWithRate } from "./returns.mjs";
 
 export const sideName = { long: "롱", short: "숏", skip: "스킵" };
@@ -8,7 +7,14 @@ const labels = { take_profit: "익절!", stop_loss: "손절!", expiry: "만기 �
 const colors = { take_profit: "#60bd91", stop_loss: "#e58570", expiry: "#d3ad65", skip: "#a6a9ba" };
 const price = value => Number(value.toFixed(4)).toString();
 
-export function mountReview(content, record, config, theme, { onComplete, onList, onPeriodChange, period = record.step, fetchFrame } = {}) {
+const instruments = {
+  BTCUSDT: "비트코인 · BTC/USDT", ETHUSDT: "이더리움 · ETH/USDT",
+  AAPL: "애플 · AAPL", AMZN: "아마존 · AMZN", GOOGL: "알파벳(구글) · GOOGL", NFLX: "넷플릭스 · NFLX",
+};
+
+export function mountReview(content, record, config, theme, {
+  onComplete, onList, onPeriodChange, period = record.step, fetchFrame, initialView = "answer", onViewChange,
+} = {}) {
   const root = document.getElementById("quiz-review").content.firstElementChild.cloneNode(true);
   content.append(root);
   const problem = root.querySelector('[data-pane="problem"]'), answer = root.querySelector('[data-pane="answer"]');
@@ -21,8 +27,9 @@ export function mountReview(content, record, config, theme, { onComplete, onList
   const frames = new Map([[record.step, nativeFrame(record)]]);
   let data, bars, problemChart, answerChart, markers, entryMark, frame, previous, elapsed, hold, next;
   let revision = 0, playing = false, loading = false, picking = false, wantsPlayback = !!onComplete;
+  answer.querySelector(".review-symbol").textContent = instruments[record.symbol] ?? record.symbol;
   root.querySelector(".review-entry").textContent =
-    record.symbol + " · " + record.date.slice(0, 10) + " · 내 선택 " + sideName[side] +
+    record.date.slice(0, 10) + " · 내 선택 " + sideName[side] +
     (side === "skip" ? "" : " " + record.leverage + "배") + " · 진입 기준 " + price(entryPrice);
   list.hidden = !onList;
   list.onclick = onList;
@@ -115,6 +122,7 @@ export function mountReview(content, record, config, theme, { onComplete, onList
     } else showSettlement(false);
   }
   function select(view) {
+    onViewChange?.(view);
     problem.hidden = view !== "problem";
     answer.hidden = view !== "answer";
     for (const tab of root.querySelectorAll("[data-view]"))
@@ -155,14 +163,15 @@ export function mountReview(content, record, config, theme, { onComplete, onList
   for (const tab of root.querySelectorAll("[data-view]")) tab.onclick = () => select(tab.dataset.view);
   play.onclick = () => showAnswer(true);
   document.addEventListener("visibilitychange", schedule);
-  const picker = setupWheelPicker(root.querySelector(".wheel-picker"), {
-    values: periods, formatValue: periodName, change: value => changePeriod(value, true),
+  const picker = setupPeriodPicker(root.querySelector(".wheel-picker"), {
+    change: value => changePeriod(value, true),
     onOpenChange(open) {
       picking = open;
       schedule();
     },
   });
   void changePeriod(record.step);
+  if (initialView === "problem") select(initialView);
   if (period !== record.step) void changePeriod(period);
   return () => {
     revision++;
