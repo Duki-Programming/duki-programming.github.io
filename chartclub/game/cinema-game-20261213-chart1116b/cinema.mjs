@@ -1,3 +1,4 @@
+import './arcade.mjs';
 import {MarketChart} from './market-peek/chart.mjs';
 import {DEFAULTS} from './market-peek/core.mjs';
 import {Drawings} from './drawings.mjs';

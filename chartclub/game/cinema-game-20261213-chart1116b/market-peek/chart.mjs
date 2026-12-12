@@ -1,3 +1,4 @@
+import { cinemaChartOptions } from './chart/options.mjs';
 import { INDICATORS, calculateIndicator, indicatorTitle } from './indicators.mjs';
 import { PositionLines } from './trading/chart-lines.mjs';
 import { quoteCurrency } from './markets/exchanges.mjs';
@@ -67,15 +68,7 @@ export class MarketChart {
     this.paneIds = this.focusId ? [this.focusId] : ['price', ...lower.map(spec => spec.id)];
     this.surface.style.minHeight = !this.focusId && lower.length > 1 ? `${170 + 110 * lower.length + 26}px` : '0px';
     this.container.dataset.focus = this.focusId || '';
-    this.chart = L.createChart(canvas, {
-      autoSize: true,
-      layout: { background: { color: '#10171f' }, textColor: '#8b9aac', fontFamily: 'Segoe UI, sans-serif', fontSize: this.fontSize, attributionLogo: true, panes: { separatorColor: '#25313e', separatorHoverColor: '#617387', enableResize: true } },
-      grid: { vertLines: { color: '#1a2530' }, horzLines: { color: '#1a2530' } },
-      rightPriceScale: { borderVisible: false, minimumWidth: 76 },
-      timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 5, barSpacing: 6 },
-      crosshair: { mode: L.CrosshairMode.Normal, vertLine: { color: '#61798c', labelBackgroundColor: '#334657' }, horzLine: { color: '#61798c', labelBackgroundColor: '#334657' } },
-      handleScroll: true, handleScale: true,
-    });
+    this.chart = L.createChart(canvas, cinemaChartOptions(L, this.fontSize));
     this.candles = null; this.volume = null; this.timeline = null; this.series = new Map(); this.headers = new Map(); this.bands = new Map();
     if (this.paneIds.includes('price')) {
       this.candles = this.chart.addSeries(L.CandlestickSeries, { borderVisible: false });

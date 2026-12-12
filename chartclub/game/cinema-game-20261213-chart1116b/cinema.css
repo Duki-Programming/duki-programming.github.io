@@ -76,3 +76,15 @@ html.btc-cursor-rays #btc-cinema :is(button,select,label,a,summary,[role=button]
 #btc-cinema .cinema-youtube-docked{position:absolute;z-index:12;right:8px;bottom:29px;width:clamp(202px,30%,400px);height:clamp(202px,35%,225px);padding:0;background:#080e16;border:1px solid #596c7b}
 #btc-cinema .cinema-youtube-docked > :not(.yt-stage){display:none}
 #btc-cinema .cinema-youtube-docked .yt-stage{height:100%;min-height:0}
+
+#btc-quiz {
+  position: fixed; inset: 0; margin: auto; padding: 0; overflow: hidden;
+  width: min(1520px, 96vw); height: min(900px, 94vh); height: min(900px, 94dvh);
+  max-width: none; max-height: none; background: #10171f;
+  border: 2px solid #455969; border-radius: 12px; box-shadow: 0 16px 52px #05091190;
+}
+#btc-quiz::backdrop { background: rgb(4 10 19 / 68%); }
+#btc-quiz iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 760px), (max-height: 540px) {
+  #btc-quiz { width: 100vw; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
+}
