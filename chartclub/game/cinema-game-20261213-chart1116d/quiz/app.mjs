@@ -207,6 +207,10 @@ async function session() {
   const d = await api("session");
   state.user = d.user;
   state.providers = d.providers;
+  if (d.user && !d.user.needs_nickname) {
+    refreshPhoneRegistration().catch(() => {});
+    checkNotices().catch(() => {});
+  }
 }
 const deviceTheme = () => (!arcade && localStorage.getItem("club.theme") === "light" ? "light" : "dark");
 function theme() {
@@ -1010,33 +1014,69 @@ async function chat(person) {
   };
 }
 const names = {
+  poke: "찌르기",
+  friend: "친구 요청·수락",
   message: "친구 메시지",
   invite: "게임 초대",
   online: "친구 접속",
   daily: "오늘의 차트 퀴즈",
 };
-async function notices() {
+async function notices(highlight = "") {
   if (!needUser()) return;
   const box = modal("알림"),
     d = await api("notices");
   box.append(btn("알림 설정", preferences));
   if (!d.notices.length) box.append(el("p", "아직 받은 알림이 없습니다.", "empty"));
-  for (const n of d.notices)
-    box.append(
-      btn(names[n.kind] + " · " + new Date(n.created).toLocaleString("ko-KR"), () =>
-        follow(n.kind, n.other),
-      ),
-    );
+  for (const n of d.notices) {
+    const item = btn("", () => follow(n.kind, n.other, n.id, true), "secondary notice-row");
+    item.append(label(n.body || names[n.kind] || "새 알림", new Date(n.created).toLocaleString("ko-KR")));
+    if (String(n.id) === highlight) item.setAttribute("aria-current", "true");
+    box.append(item);
+  }
+  box.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
 }
-async function follow(kind, id) {
+async function follow(kind, id, noticeId, fromList = false) {
   if (kind === "daily") return tab("quiz");
   if (!needUser()) return;
+  if (kind === "poke" && !fromList) return notices(String(noticeId));
   await tab("friends");
+  if (kind === "friend_request") return;
   const d = await api("friends"),
     p = d.friends.find((p) => p.user_id === id);
   if (p) await chat(p);
 }
-$("bell").onclick = run(notices);
+$("bell").onclick = run(() => notices());
+const iosPush = window.webkit?.messageHandlers?.chartClubPush;
+// The original Xcode app has haptics but no push bridge. Keep it useful while open.
+let noticeUser, cursor = 0, checking = false, nativePushActive = false;
+async function checkNotices() {
+  const user = state.user;
+  if (arcade || !user || user.needs_nickname || checking || document.hidden ||
+      !window.webkit?.messageHandlers?.chartClubWheelHaptic || nativePushActive) return;
+  checking = true;
+  try {
+    const same = noticeUser === user;
+    const { notices } = await api("notices", undefined, { after: same ? cursor : 0 });
+    if (user !== state.user) return;
+    const latest = notices.find(n => ["poke", "friend_request", "friend_accepted"].includes(n.kind));
+    if (same && latest?.body && !nativePushActive) note(latest.body, "game-font");
+    noticeUser = user;
+    cursor = notices[0]?.id ?? (same ? cursor : 0);
+  } finally {
+    checking = false;
+  }
+}
+async function refreshPhoneRegistration() {
+  nativePushActive = false;
+  if (!iosPush) return;
+  const user = state.user, settings = await api("settings");
+  if (state.user !== user || !settings.deviceActive || !settings.applePush) return;
+  const endpoint = await iosPush.postMessage("refresh");
+  if (state.user !== user) return;
+  if (endpoint) await api("device", { endpoint });
+  else await api("device", { remove: true });
+  nativePushActive = !!endpoint;
+}
 async function preferences() {
   const box = modal("알림 및 차단"),
     d = await api("settings");
@@ -1048,7 +1088,23 @@ async function preferences() {
         await api("preferences", prefs);
       }),
     );
-  if ("serviceWorker" in navigator && "PushManager" in window && d.publicKey) {
+  if (iosPush && (d.applePush || d.deviceActive)) {
+    box.append(btn(d.deviceActive ? "이 기기 푸시 끄기" : "이 기기 푸시 켜기", async () => {
+      if (d.deviceActive) {
+        await api("device", { remove: true });
+        noticeUser = null;
+      }
+      else {
+        const user = state.user;
+        const endpoint = await iosPush.postMessage("enable");
+        if (state.user !== user) return;
+        if (!endpoint) throw new Error("아이폰 설정에서 차트 퀴즈 클럽의 알림을 허용해 주세요.");
+        await api("device", { endpoint });
+      }
+      nativePushActive = !d.deviceActive;
+      await preferences();
+    }));
+  } else if ("serviceWorker" in navigator && "PushManager" in window && d.publicKey) {
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
     const registered = sub && d.deviceActive;
@@ -1071,7 +1127,7 @@ async function preferences() {
     box.append(
       el(
         "p",
-        "푸시를 지원하는 브라우저에서 라운지를 홈 화면에 설치하면 기기 알림을 받을 수 있습니다.",
+        "푸시를 지원하는 브라우저에서 차트 퀴즈 클럽을 홈 화면에 설치하면 기기 알림을 받을 수 있습니다.",
         "note",
       ),
     );
@@ -1145,8 +1201,14 @@ async function start() {
   await Promise.all([auth, loadTab()]);
   if (state.user?.needs_nickname) account();
   watchLogin();
-  if (link.has("notice")) await follow(link.get("notice"), link.get("user") || "");
+  if (link.has("notice")) await follow(link.get("notice"), link.get("user") || "", link.get("id") || "");
 }
+window.addEventListener("club-push-open", event => {
+  if (!arcade) run(async () => {
+    await ready;
+    await notices(String(event.detail?.id || ""));
+  })();
+});
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) {
     if (!arcade) watchLogin();
@@ -1155,6 +1217,7 @@ document.addEventListener("visibilitychange", () => {
 });
 setInterval(() => {
   if (document.hidden) return;
+  checkNotices().catch(() => {});
   if (sheet.open && state.chat) run(state.refreshChat || (() => {}))();
   else if (!sheet.open && state.tab === "friends") run(loadTab)();
   else if (
@@ -1165,4 +1228,4 @@ setInterval(() => {
   )
     run(loadTab)();
 }, 15000);
-run(start)();
+const ready = run(start)();

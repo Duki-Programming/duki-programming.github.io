@@ -160,27 +160,10 @@ nav svg {
   height: 20px;
 }
 .brandmark {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  width: 32px;
-  height: 32px;
+  background: url("./icon-192.png") center / cover;
+  width: 36px;
+  height: 36px;
   border-radius: 9px;
-  background: #a9efc5;
-  justify-content: center;
-}
-.brandmark i {
-  width: 4px;
-  height: 12px;
-  display: block;
-  background: #16382c;
-  border-radius: 1px;
-}
-.brandmark i:first-child {
-  transform: translateY(4px);
-}
-.brandmark i:last-child {
-  transform: translateY(-4px);
 }
 .heading {
   margin: 22px 0 16px;
@@ -754,6 +737,9 @@ dialog > #feedback {
   text-align: left;
 }
 .review-history [aria-current="true"] { border-color: var(--mint); }
+.notice-row { text-align: left; overflow-wrap: anywhere; }
+.notice-row small { display: block; margin-top: 3px; }
+.notice-row[aria-current="true"] { border-color: var(--mint); }
 details {
   border-bottom: 1px solid var(--line);
   padding: 7px 0;
