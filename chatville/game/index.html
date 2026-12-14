@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="ChatVille: 이웃들의 하루를 지켜보고 말을 걸어 보는 작은 마을.">
+    <meta name="theme-color" content="#142522">
+    <title>ChatVille</title>
+    <!-- 아이콘 파일 없이도 404가 나지 않게 비워 둔다. 사이트에 올릴 때 tools/package-pages.mjs가 사이트의 아이콘으로 바꾼다. -->
+    <link id="chatville-icon" rel="icon" href="../../assets/programs/chatville/icon-harin-house.png">
+    <style>
+      @font-face {
+        font-family: "Galmuri9";
+        src: url("fonts/Galmuri9.ttf") format("truetype");
+        font-display: swap;
+      }
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #142522;
+        color: #f3ead2;
+        font-family: "Galmuri9", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+        -webkit-text-size-adjust: 100%;
+        overscroll-behavior: none;
+      }
+      div#unity-container {
+        position: fixed;
+        inset: 0;
+        background: #142522;
+      }
+      canvas#unity-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: #142522;
+        outline: none;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      .chatville-panel {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(480px, calc(100% - 48px));
+        text-align: center;
+        line-height: 1.6;
+      }
+      .chatville-panel h1 {
+        margin: 0 0 12px;
+        font-size: 32px;
+        font-weight: normal;
+        letter-spacing: 2px;
+      }
+      .chatville-panel p {
+        margin: 0 0 16px;
+        font-size: 16px;
+      }
+      div#chatville-bar {
+        height: 12px;
+        border: 2px solid #f3ead2;
+        background: #0b1513;
+      }
+      div#chatville-bar-fill {
+        width: 0;
+        height: 100%;
+        background: #7fb069;
+      }
+      div#chatville-percent {
+        margin-top: 8px;
+        font-size: 14px;
+        opacity: .8;
+      }
+      div#chatville-error {
+        display: none;
+        background: rgba(20, 37, 34, .96);
+        padding: 20px;
+        border: 2px solid #d98a6a;
+        box-sizing: border-box;
+      }
+      div#chatville-banner {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        z-index: 30;
+        font-size: 14px;
+        text-align: center;
+      }
+      div#chatville-banner div {
+        padding: 8px 12px;
+        background: #e8c56a;
+        color: #1c1a14;
+      }
+      div#chatville-banner div.error {
+        background: #b5483a;
+        color: #fff;
+      }
+      /* 휴대폰을 세로로 들면 화면이 너무 좁다. 가로로 돌려 달라고 안내한다. */
+      div#chatville-rotate {
+        display: none;
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        background: #142522;
+      }
+      @media (orientation: portrait) and (pointer: coarse) and (max-width: 700px) {
+        div#chatville-rotate {
+          display: block;
+        }
+      }
+    </style>
+    <script src="config.js"></script>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ChatVille">
+    <meta property="og:title" content="ChatVille">
+    <meta property="og:description" content="작은 마을, 저마다의 커다란 하루. 이웃들의 하루를 지켜보고 말을 걸어 보세요.">
+    <meta property="og:url" content="https://duki-programming.github.io/chatville/game/">
+    <meta property="og:image" content="https://duki-programming.github.io/assets/programs/chatville/neighborhood.png">
+    <meta name="twitter:card" content="summary_large_image">
+  </head>
+  <body>
+    <div id="unity-container">
+      <canvas id="unity-canvas" width=960 height=600 tabindex="-1" aria-label="ChatVille 게임 화면"></canvas>
+      <div id="chatville-banner"></div>
+      <div id="chatville-loading" class="chatville-panel">
+        <h1>CHATVILLE</h1>
+        <p>마을을 불러오는 중입니다. 처음에는 조금 걸릴 수 있어요.</p>
+        <div id="chatville-bar"><div id="chatville-bar-fill"></div></div>
+        <div id="chatville-percent">0%</div>
+      </div>
+      <div id="chatville-error" class="chatville-panel" role="alert">
+        <h1>CHATVILLE</h1>
+        <p id="chatville-error-text">게임을 시작하지 못했습니다.</p>
+        <p>최신 버전의 Chrome, Edge, Firefox, Safari에서 다시 열어 주세요.</p>
+      </div>
+      <div id="chatville-rotate"><div class="chatville-panel"><h1>CHATVILLE</h1><p>화면을 가로로 돌려 주세요.</p></div></div>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+        var canvas = document.getElementById("unity-canvas");
+        var loading = document.getElementById("chatville-loading");
+        var fill = document.getElementById("chatville-bar-fill");
+        var percent = document.getElementById("chatville-percent");
+        var banner = document.getElementById("chatville-banner");
+
+        function showError(text) {
+          loading.style.display = "none";
+          document.getElementById("chatville-error-text").textContent = text;
+          document.getElementById("chatville-error").style.display = "block";
+        }
+
+        // Unity가 알리는 경고와 오류. 경고는 잠깐 보였다 사라지고, 오류는 남는다.
+        function showBanner(message, type) {
+          var line = document.createElement("div");
+          line.textContent = String(message).replace(/<[^>]*>/g, " ");
+          if (type === "error") line.className = "error";
+          banner.appendChild(line);
+          if (type !== "error") setTimeout(function () { if (line.parentNode) line.parentNode.removeChild(line); }, 6000);
+        }
+
+        var buildUrl = "Build";
+        var config = {
+          arguments: [],
+          dataUrl: buildUrl + "/dca7f791c9184367484768b54273fa7a.data.unityweb",
+          frameworkUrl: buildUrl + "/5bfa894d3ccd10e14b8b3d87d771c961.framework.js.unityweb",
+          codeUrl: buildUrl + "/75e50215de6589e0048787549f309192.wasm.unityweb",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "DukiChoi",
+          productName: "ChatVille",
+          productVersion: "1.0",
+          showBanner: showBanner,
+          // 세이브를 쓰면 브라우저 저장소(IndexedDB)에 바로 남긴다. 새로 고쳐도 이어할 수 있다.
+          autoSyncPersistentDataPath: true,
+          // 화소가 아주 촘촘한 휴대폰에서는 그릴 양을 줄여 느려지지 않게 한다.
+          devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+        };
+
+        function start() {
+          createUnityInstance(canvas, config, function (progress) {
+            var value = Math.max(0, Math.min(100, Math.round(progress * 100)));
+            fill.style.width = value + "%";
+            percent.textContent = value + "%";
+          }).then(function (instance) {
+            loading.style.display = "none";
+            window.chatvilleInstance = instance;
+            canvas.focus();
+          }).catch(function (message) {
+            showError("게임을 시작하지 못했습니다. " + message);
+          });
+        }
+
+        var loader = document.createElement("script");
+        loader.src = buildUrl + "/3c456fae1bee1cedfca628eba11efbb7.loader.js";
+        loader.onload = start;
+        loader.onerror = function () { showError("게임 파일을 내려받지 못했습니다. 잠시 뒤 새로 고쳐 주세요."); };
+        document.body.appendChild(loader);
+
+        // 게임 화면을 누르면 키보드 입력이 게임으로 가게 한다(대화 입력 칸은 게임이 따로 초점을 준다).
+        canvas.addEventListener("pointerdown", function () {
+          if (document.activeElement !== canvas) canvas.focus();
+        });
+        // 게임 중 실수로 페이지가 스크롤되거나 메뉴가 뜨지 않게 한다.
+        canvas.addEventListener("contextmenu", function (event) { event.preventDefault(); });
+      })();
+    </script>
+  </body>
+</html>
