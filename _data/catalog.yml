@@ -18,12 +18,12 @@ ko:
     - id: "chatville"
       title: "ChatVille"
       description: "일곱 주민이 일하고 쉬며 오늘을 기억하는 AI 픽셀 마을. 카페와 강변을 걷고, 이웃에게 말을 걸어보세요."
-      platform: "PC 게임 · 개발 중"
+      platform: "브라우저 게임 · 개발 중 체험판"
       icon: "/assets/programs/chatville/icon-harin-house.png"
       url: "/chatville/"
       featured: true
 
-      spotlight: "✦ UPDATE · 강변 마을, 일곱 개의 하루"
+      spotlight: "↗ PLAY NOW · 강변 마을, 일곱 개의 하루"
     - id: market-peek
       title: Market Peek
       description: 코인과 한국·미국 주식 시세를 바탕화면 한편에서 확인하는 작은 위젯입니다.
@@ -80,12 +80,12 @@ en:
     - id: "chatville"
       title: "ChatVille"
       description: "An AI pixel village where seven neighbors work, rest, and remember. Explore the café and riverside, and say hello."
-      platform: "PC game · In development"
+      platform: "Browser game · Preview in development"
       icon: "/assets/programs/chatville/icon-harin-house.png"
       url: "/chatville/en/"
       featured: true
 
-      spotlight: "✦ UPDATE · A riverside village, seven lives"
+      spotlight: "↗ PLAY NOW · A riverside village, seven lives"
     - id: market-peek
       title: Market Peek
       description: Follow crypto, Korean stocks, and US stocks from a small widget in the corner of your desktop.
@@ -143,12 +143,12 @@ ja:
   - id: "chatville"
     title: "ChatVille"
     description: "7人の住民が働き、休み、今日を覚えていくAIピクセルの村。カフェや川辺を歩き、話しかけてみましょう。"
-    platform: "PCゲーム · 開発中"
+    platform: "ブラウザゲーム · 開発中の体験版"
     icon: "/assets/programs/chatville/icon-harin-house.png"
     url: "/chatville/ja/"
     featured: true
 
-    spotlight: "✦ UPDATE · 川辺の村、7人の暮らし"
+    spotlight: "↗ PLAY NOW · 川辺の村、7人の暮らし"
   - id: market-peek
     title: Market Peek
     description: 暗号資産、韓国株、米国株の価格をデスクトップの片隅で確認できる、小さなウィジェットです。

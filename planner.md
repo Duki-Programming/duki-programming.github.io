@@ -6,6 +6,24 @@ published: false
 
 ## 할 일
 
+## 2026-12-14 (ChatVille 브라우저 체험판)
+
+### 한 일
+
+- [x] ChatVille 소개 페이지(한국어·영어·일본어) 첫 화면에 '브라우저에서 플레이' 버튼과 체험판 안내를 넣었다. 프로그램 목록의 ChatVille도 브라우저 게임 체험판으로 표시한다. 최근 반영한 것에 브라우저 체험판, 마을 소식, 두 공원과 함께 하는 여가를 더했다.
+- [x] `/chatville/game/`에 ChatVille 웹 빌드를 처음 올렸다(게임 저장소 `ea4892b`). 같은 날 시작 화면 문구와 AI 연결 안내를 방문자에게 맞게 다듬은 `0154408` 빌드로 바꿨다. 파일은 게임 저장소(`DukiChoi/ChatVille`)의 `tools/package-pages.mjs`가 만들고 최신과 바로 이전 빌드만 남긴다(목록은 `chatville/game/runtime-versions.json`).
+- [x] 세 언어의 플레이 버튼과 게임 폴더 구성(필요한 파일, 파일마다 100MB 미만, `config.js`에 키 없음)을 보는 `tests/chatville-play.test.mjs`를 더했다.
+
+### 배포 상태
+
+- [ChatVille 체험판](https://duki-programming.github.io/chatville/game/)은 게임 저장소 `0154408`에서 만든 빌드이고, 바로 이전 빌드(`ea4892b`)의 파일도 남아 있다.
+- AI 서버(Cloudflare Worker `chatville-core`)는 아직 배포 전이다. 그동안 주민은 마을 규칙대로 생활하고, 서버를 배포하면 게임을 다시 올리지 않아도 `config.js`의 주소로 붙는다.
+
+### 메모
+
+- `chatville/game/`의 파일은 이 저장소에서 직접 고치지 않는다. 게임 저장소의 `doc/웹배포.md` 순서대로 다시 묶어 올린다.
+- `tests/lounge-plays.test.mjs`의 'explicit lounge click' 검사는 이 변경 전부터 실패한다(5b8c96e에서도 같다).
+
 ## 2026-12-13 (게임 1.1.16)
 
 ### 한 일

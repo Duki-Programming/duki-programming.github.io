@@ -6,7 +6,8 @@
     "intro": "가까워진 집들 사이로 커피 향이 나고, 강가에서는 낚싯줄이 흔들려요. 일곱 주민이 일하고, 쉬고, 오늘의 일을 기억하는 AI 생활 시뮬레이션. 그 사이를 걷고, 지켜보고, 말을 걸어요.",
     "explore": "마을 둘러보기",
     "meet": "주민 만나기",
-    "release_note": "PC 게임 개발 중 · 지금은 소개만 공개해요.",
+    "play": "브라우저에서 플레이",
+    "release_note": "개발 중 체험판 · 설치 없이 PC 브라우저에서 열려요. 진행 상황은 이 브라우저에 저장돼요.",
     "closeup_alt": "새 간판을 단 개인 주택과 오사케, 바 블루아워, Jazzy Star가 모인 현재 ChatVille 마을",
     "capture_label": "개발 중 마을 화면",
     "facts": [
@@ -197,13 +198,16 @@
       {
         "label": "AI CONVERSATION",
         "title": "게임 속 버튼으로 AI 연결.",
-        "body": "AI 연결을 켜면 주민의 행동 선택과 대화에 AI를 사용할 수 있어요. 현재 개발판은 별도의 로컬 서버 설정과 OpenAI API 키가 필요하며, API 사용에는 비용이 발생해요."
+        "body": "AI 연결을 켜면 주민의 행동 선택과 대화에 AI를 사용할 수 있어요. 브라우저 체험판은 ChatVille 서버를 거쳐 연결하고, 서버가 쉬는 중이거나 하루 사용량을 넘으면 주민들은 마을 규칙대로 생활을 이어가요."
       }
     ],
     "development_title": "조금씩, 더 살아 있는 마을로.",
-    "development_intro": "마을과 가게, 주민의 생활 동작을 계속 다듬고 있어요. 현재 개발판의 모습을 소개하며, 공개 설치 파일은 아직 제공하지 않아요.",
+    "development_intro": "마을과 가게, 주민의 생활 동작을 계속 다듬고 있어요. 지금 모습은 브라우저 체험판으로 만나볼 수 있고, 설치 파일은 아직 제공하지 않아요.",
     "latest_label": "최근 반영한 것",
     "latest": [
+      "설치 없이 여는 브라우저 체험판. 처음하기·이어하기를 고르는 시작 화면과 브라우저에 남는 세이브.",
+      "마을 소식: 매일 나오는 마을 신문, 주민 사이에 퍼지는 소문, 이웃의 부탁과 가까워진 정도.",
+      "마을 동쪽 끝에서 이어지는 강변 공원과 언덕 공원. 커피 수다, 피크닉, 함께 낚시, 게임의 밤처럼 주민끼리 이야기하며 즐기는 여가 11가지.",
       "가까워진 집들과 지붕에 맞춘 간판, 나무다리·낚시 데크·정원으로 채운 강변.",
       "StarBugs 카페와 테라스, 오사케·바 블루아워·Jazzy Star의 실내와 가구 비율 조정.",
       "의자·소파 방향에 맞춰 앉기, 침대에서 이불을 덮고 눕기, 잘린 가구 이미지 보완.",
@@ -214,7 +218,7 @@
     "planned": [
       "주민별 작업·취미 동작과 가구를 사용하는 자세.",
       "생활 경험이 이어지는 대화와 기억, 이동 중 상호작용.",
-      "공개 체험판을 위한 조작·화면 구성과 저장 흐름."
+      "브라우저 체험판의 조작·화면 구성과 모바일 화면."
     ],
     "planned_note": "소개한 모습은 개발판 기준이며, 세부 동작과 화면은 계속 달라질 수 있어요.",
     "endnote": "내일은 이 마을에서 어떤 하루가 반짝일까요?",
@@ -257,7 +261,8 @@
     "intro": "Coffee drifts between neighboring homes, and a fishing line sways by the river. Seven residents work, rest, and remember their day in this AI life simulation. Walk among them, watch, and say hello.",
     "explore": "Explore the village",
     "meet": "Meet the neighbors",
-    "release_note": "PC game in development · Introduction only for now.",
+    "play": "Play in your browser",
+    "release_note": "Preview in development · Opens in a desktop browser, no install. Progress is saved in this browser.",
     "closeup_alt": "The current ChatVille neighborhood with new house signs, OhSake, Blue Hour, and Jazzy Star",
     "capture_label": "Development scene",
     "facts": [
@@ -448,13 +453,16 @@
       {
         "label": "AI CONVERSATION",
         "title": "Connect AI from inside the game.",
-        "body": "The AI button enables AI-assisted choices and conversations. The development build requires local server setup and an OpenAI API key. API usage is billed separately."
+        "body": "The AI button enables AI-assisted choices and conversations. The browser preview connects through the ChatVille server; when the server is resting or the daily limit is reached, residents carry on by the village rules."
       }
     ],
     "development_title": "A little more life, day by day.",
-    "development_intro": "The village, shops, and everyday animations are still growing. These are scenes from the development build; public installation files are not available yet.",
+    "development_intro": "The village, shops, and everyday animations are still growing. You can visit the current state in the browser preview; installation files are not available yet.",
     "latest_label": "Recently added",
     "latest": [
+      "A browser preview that opens without installing, with a start screen for new and continued villages and saves kept in your browser.",
+      "Village news: a daily paper, rumors that travel between neighbors, small requests, and a sense of how close you have become.",
+      "A riverside park and a hill park at the east end of the village, and eleven kinds of leisure residents share while they chat, from coffee talks and picnics to fishing together and game nights.",
       "Closer homes with roof-aligned signs, a wooden bridge, fishing deck, and riverside gardens.",
       "StarBugs café and terrace, with refined room and furniture proportions in OhSake, Blue Hour, and Jazzy Star.",
       "Direction-aware chair and sofa seating, lying under bedcovers, and restored furniture artwork.",
@@ -465,7 +473,7 @@
     "planned": [
       "Personal work and hobby animations, and how residents use their furniture.",
       "Conversations, memories, and interactions that grow out of everyday experiences.",
-      "Controls, screen layouts, and saving for a future public demo."
+      "Controls, screen layouts, and mobile screens for the browser preview."
     ],
     "planned_note": "These scenes come from a development build. Details of the behavior and presentation may change.",
     "endnote": "What kind of day will sparkle here tomorrow?",
@@ -508,7 +516,8 @@
     "intro": "近くなった家々の間にコーヒーの香りが漂い、川辺では釣り糸が揺れます。7人の住民が働き、休み、一日の出来事を覚えていくAI生活シミュレーション。歩いて、眺めて、話しかけてみましょう。",
     "explore": "村を見てみる",
     "meet": "住民に会う",
-    "release_note": "PCゲームを開発中 · 現在は紹介のみを公開しています。",
+    "play": "ブラウザでプレイ",
+    "release_note": "開発中の体験版 · インストール不要で、PCのブラウザで開けます。進行状況はこのブラウザに保存されます。",
     "closeup_alt": "新しい看板を付けた家々と、オサケ、ブルーアワー、Jazzy Starが並ぶ現在のChatVille",
     "capture_label": "開発中の村の画面",
     "facts": [
@@ -699,13 +708,16 @@
       {
         "label": "AI CONVERSATION",
         "title": "ゲーム内のボタンからAIに接続。",
-        "body": "AI接続を有効にすると、行動の選択や会話にAIを使えます。現在の開発版ではローカルサーバーの設定とOpenAI APIキーが必要で、APIの利用料金が別途かかります。"
+        "body": "AI接続を有効にすると、行動の選択や会話にAIを使えます。ブラウザ体験版はChatVilleサーバーを通して接続し、サーバーが休止中のときや1日の上限に達したときは、住民は村のルールに沿って暮らしを続けます。"
       }
     ],
     "development_title": "少しずつ、暮らしが息づく村へ。",
-    "development_intro": "村やお店、日常の動きを少しずつ磨いています。現在の開発版をご紹介しており、インストールファイルはまだ一般公開していません。",
+    "development_intro": "村やお店、日常の動きを少しずつ磨いています。現在の様子はブラウザ体験版でご覧いただけます。インストールファイルはまだ公開していません。",
     "latest_label": "最近追加したこと",
     "latest": [
+      "インストール不要のブラウザ体験版。はじめから・つづきからを選ぶスタート画面と、ブラウザに残るセーブ。",
+      "村のたより: 毎日の村新聞、住民の間に広がるうわさ、ご近所からの頼まれごと、親しさの目安。",
+      "村の東の端から行ける川辺の公園と丘の公園。コーヒーのおしゃべり、ピクニック、一緒に釣り、ゲームの夜など、住民同士が話しながら楽しむ11の余暇。",
       "近くなった家々と屋根に合わせた看板、木の橋・釣りデッキ・川辺の庭。",
       "StarBugsのカフェとテラス、オサケ・ブルーアワー・Jazzy Starの室内や家具の大きさを調整。",
       "椅子やソファの向きに合った座り方、布団に入って横になる動き、欠けていた家具の画像を補修。",
@@ -716,7 +728,7 @@
     "planned": [
       "住民ごとの仕事・趣味の動きと、家具を使う姿勢。",
       "日常の経験から続く会話や記憶、移動中の交流。",
-      "将来の公開体験版に向けた操作・画面構成・保存の流れ。"
+      "ブラウザ体験版の操作・画面構成と、モバイル画面の調整。"
     ],
     "planned_note": "開発版の画面です。細かな動作や見た目は今後変わる場合があります。",
     "endnote": "明日は、この村でどんな一日がきらめくでしょう。",

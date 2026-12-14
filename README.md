@@ -54,6 +54,12 @@ GitHub Pages를 처음 설정할 때에는 저장소 Settings → Pages에서 `D
 
 `_data/chatville_copy.yml`과 `_includes/chatville-page.html`에서 한국어·영어·일본어 소개를 함께 관리합니다. 2026-11-08 갱신에는 주민 7명, StarBugs와 강변 환경, 낚시 결과와 기억, 소파·침대 생활 동작을 반영했습니다. 마을·카페 사진은 같은 날 ChatVille의 저장된 Unity 씬을 촬영했으며, 낚시와 수면 사진은 게임 저장소의 `docs/fishing/Caught.png`, `docs/sleep-minjae.png`, 주민 초상은 현재 64×64 원본입니다. 이미지는 `assets/programs/chatville/`에 보관합니다.
 
+### ChatVille 브라우저 체험판
+
+`/chatville/game/`은 브라우저에서 바로 여는 체험판입니다. `chatville/game/`의 파일은 게임 저장소(`DukiChoi/ChatVille`)의 `tools/package-pages.mjs`가 Unity 웹 빌드로 만들며, 이 저장소에서 직접 고치지 않습니다. 최신 빌드와 바로 이전 빌드의 파일만 남고 목록은 `runtime-versions.json`에 있습니다. `config.js`에는 AI 서버(ChatVille 서버) 주소만 있고 키는 없습니다.
+
+소개 페이지의 플레이 버튼과 안내 문구는 `_data/chatville_copy.yml`의 `play`, `release_note`와 `_includes/chatville-page.html`에 있습니다. `tests/chatville-play.test.mjs`가 세 언어의 버튼과 게임 폴더의 구성을 확인합니다.
+
 프로그램 목록의 ChatVille은 `banner_style`을 고정하지 않고 기존 `program-banners.js`의 10개 색상·포일 조합을 사용합니다. 방문·새로고침마다 무작위로 고르며 같은 세션에서는 직전 조합을 피합니다. `chatville-banner.css`는 선택된 팔레트를 따르고 기존 반짝임, 광택, 큐브 회전과 모션 줄이기 설정을 유지합니다.
 
 ChatVille 큐브의 보이는 다섯 면은 `_data/program_cube_icons.yml`에서 앞면 하린, 오른쪽 서윤, 뒷면 최씨, 왼쪽 도윤, 윗면 민재의 집으로 지정합니다. 첫 화면에서 파랑·주황·초록 지붕이 함께 보이도록 배치하며 큐브 면 크기는 데스크톱 64px, 모바일 56px입니다. 밑면은 이미지 없이 면 색상만 유지합니다. 집 이미지는 게임의 256px 외관 PNG 원본이며, 대표 아이콘·favicon·알리미에는 하린의 집을 사용합니다.
