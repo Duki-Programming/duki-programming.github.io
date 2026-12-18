@@ -1,22 +1,22 @@
 [
   {
+    "id": "f41e1c025289c574348ea7091dfd9550",
+    "files": [
+      "Build/2a28bf4f18884e58e0c0bad7716c098b.data.unityweb",
+      "Build/8af0fcfc03c772e4389612648e874b37.framework.js.unityweb",
+      "Build/0bf885636703cacbca7976882dcde242.wasm.unityweb",
+      "Build/f41e1c025289c574348ea7091dfd9550.loader.js",
+      "fonts/Galmuri9.ttf",
+      "fonts/OFL.txt"
+    ]
+  },
+  {
     "id": "2a727974f55810c4ae855242cfb20198",
     "files": [
       "Build/709beb49d4fd5c13ad4456ca2e4b48cc.data.unityweb",
       "Build/8af0fcfc03c772e4389612648e874b37.framework.js.unityweb",
       "Build/07319092cc2101483b27b195caff8ffa.wasm.unityweb",
       "Build/2a727974f55810c4ae855242cfb20198.loader.js",
-      "fonts/Galmuri9.ttf",
-      "fonts/OFL.txt"
-    ]
-  },
-  {
-    "id": "c39c332b6ade6281636ec509c3134db1",
-    "files": [
-      "Build/1b72b182d4035e739da91f5ab2832b2f.data.unityweb",
-      "Build/8af0fcfc03c772e4389612648e874b37.framework.js.unityweb",
-      "Build/5c30a1960680a1220dbd020fdfd8a987.wasm.unityweb",
-      "Build/c39c332b6ade6281636ec509c3134db1.loader.js",
       "fonts/Galmuri9.ttf",
       "fonts/OFL.txt"
     ]
