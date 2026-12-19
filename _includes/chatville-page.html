@@ -12,6 +12,7 @@
       <p class="cv-status"><span aria-hidden="true"></span>{{ copy.status | escape }}</p>
       <h1 id="cv-title"><span class="cv-wordmark product-brand">ChatVille<span aria-hidden="true">✦</span></span><span class="cv-headline">{{ copy.hero_title | escape | newline_to_br }}</span></h1>
       <p class="cv-intro">{{ copy.intro | escape }}</p>
+      {% include program-stats.html %}
       <div class="cv-actions">
         <a class="button cv-button" href="{{ '/chatville/game/' | relative_url }}">{{ copy.play | escape }} <span aria-hidden="true">↗</span></a>
         <a class="cv-text-link" href="#village">{{ copy.explore | escape }} <span aria-hidden="true">↓</span></a>
@@ -21,13 +22,13 @@
     </div>
     <figure class="cv-window">
       <div class="cv-window-bar"><span><i></i><i></i><i></i></span><span>CHATVILLE / A LITTLE WORLD</span><span aria-hidden="true">✧</span></div>
-      <img class="cv-game-image" src="{{ '/assets/programs/chatville/neighborhood.png' | relative_url }}?v=20261108" width="1600" height="960" alt="{{ copy.closeup_alt | escape }}" fetchpriority="high">
-      <figcaption><span class="cv-live-dot" aria-hidden="true"></span>{{ copy.capture_label | escape }}<time datetime="2026-11-08">2026.11.08</time></figcaption>
+      <img class="cv-game-image" src="{{ '/assets/programs/chatville/neighborhood.png' | relative_url }}?v=20261219" width="1280" height="720" alt="{{ copy.closeup_alt | escape }}" fetchpriority="high">
+      <figcaption><span class="cv-live-dot" aria-hidden="true"></span>{{ copy.capture_label | escape }}<time datetime="2026-12-19">2026.12.19</time></figcaption>
       <div class="cv-window-glint" aria-hidden="true">✦</div>
     </figure>
     <div class="cv-facts">
       {% for fact in copy.facts %}<div><strong>{{ fact.value | escape }}</strong><span>{{ fact.label | escape }}</span></div>{% endfor %}
-      <button class="cv-effects" type="button" data-effects-toggle aria-pressed="true" hidden><span aria-hidden="true">✧</span><span data-effects-label>{{ copy.effects_on | escape }}</span></button>
+
     </div>
   </section>
 
@@ -36,7 +37,7 @@
     <div class="cv-residents">
       {% for resident in copy.residents %}
       <article class="cv-resident cv-resident--{{ resident.id }}">
-        <div class="cv-resident-top"><span class="cv-portrait"><img src="{{ '/assets/programs/chatville/' | append: resident.id | append: '.png' | relative_url }}?v=20261108" width="64" height="64" loading="lazy" alt=""></span><span class="cv-resident-number">0{{ forloop.index }} <span aria-hidden="true">✧</span></span></div>
+        <div class="cv-resident-top"><span class="cv-portrait"><img src="{{ '/assets/programs/chatville/' | append: resident.id | append: '.png' | relative_url }}?v=20261219" width="64" height="64" loading="lazy" alt=""></span><span class="cv-resident-number">0{{ forloop.index }} <span aria-hidden="true">✧</span></span></div>
         <div class="cv-resident-details"><p class="cv-job">{{ resident.job | escape }}</p><h3>{{ resident.name | escape }}</h3><p class="cv-bio">{{ resident.bio | escape }}</p>
         <div class="cv-tags">{% for tag in resident.tags %}<span>{{ tag | escape }}</span>{% endfor %}</div></div>
       </article>
@@ -46,7 +47,7 @@
 
   <section id="village" class="cv-section cv-wrap" aria-labelledby="village-title">
     <div class="cv-section-heading"><div><p class="cv-eyebrow">A DAY IN CHATVILLE</p><h2 id="village-title">{{ copy.village_title | escape | newline_to_br }}</h2></div><p>{{ copy.village_intro | escape }}</p></div>
-    <figure class="cv-map"><div class="cv-map-heading"><span><span aria-hidden="true">⌘</span> {{ copy.map_title | escape }}</span><span>{{ copy.map_badge | escape }}</span></div><a href="{{ '/assets/programs/chatville/village.png' | relative_url }}?v=20261108" aria-label="{{ copy.map_expand | escape }}"><img src="{{ '/assets/programs/chatville/village.png' | relative_url }}?v=20261108" width="2176" height="1664" loading="lazy" alt="{{ copy.map_alt | escape }}"></a><figcaption>{{ copy.map_caption | escape }}</figcaption></figure>
+    <figure class="cv-map"><div class="cv-map-heading"><span><span aria-hidden="true">⌘</span> {{ copy.map_title | escape }}</span><span>{{ copy.map_badge | escape }}</span></div><a href="{{ '/assets/programs/chatville/village.png' | relative_url }}?v=20261219" aria-label="{{ copy.map_expand | escape }}"><img src="{{ '/assets/programs/chatville/village.png' | relative_url }}?v=20261219" width="1440" height="992" loading="lazy" alt="{{ copy.map_alt | escape }}"></a><figcaption>{{ copy.map_caption | escape }}</figcaption></figure>
     <div class="cv-scenes">
       {% for scene in copy.scenes %}
       <figure class="cv-scene"><a href="{{ '/assets/programs/chatville/' | append: scene.image | relative_url }}" aria-label="{{ scene.expand | escape }}"><img src="{{ '/assets/programs/chatville/' | append: scene.image | relative_url }}" width="{{ scene.width }}" height="{{ scene.height }}" loading="lazy" alt="{{ scene.alt | escape }}"></a><figcaption><h3>{{ scene.title | escape }}</h3><p>{{ scene.body | escape }}</p></figcaption></figure>
@@ -66,11 +67,9 @@
   </section>
 
   <section class="cv-section cv-wrap cv-development" aria-labelledby="development-title">
-    <div class="cv-section-heading"><div><p class="cv-eyebrow">GROWING, ONE DAY AT A TIME</p><h2 id="development-title">{{ copy.development_title | escape }}</h2></div><p>{{ copy.development_intro | escape }}</p></div>
-    <div class="cv-updates"><article><p class="cv-update-label"><span aria-hidden="true">✦</span> {{ copy.latest_label | escape }} <time datetime="2026-12-14">2026.12.14</time></p><ul>{% for item in copy.latest %}<li>{{ item | escape }}</li>{% endfor %}</ul></article><article><p class="cv-update-label cv-planned">{{ copy.planned_label | escape }}</p><ul>{% for item in copy.planned %}<li>{{ item | escape }}</li>{% endfor %}</ul><p class="cv-note">{{ copy.planned_note | escape }}</p></article></div>
+    <div class="cv-section-heading"><div><p class="cv-eyebrow">VILLAGE BULLETIN</p><h2 id="development-title">{{ copy.development_title | escape }}</h2></div><p>{{ copy.development_intro | escape }}</p></div>
+    <div class="cv-updates"><article><p class="cv-update-label"><span aria-hidden="true">✦</span> {{ copy.latest_label | escape }} <time datetime="2026-12-19">2026.12.19</time></p><ul>{% for item in copy.latest %}<li>{{ item | escape }}</li>{% endfor %}</ul></article><article><p class="cv-update-label cv-planned">{{ copy.hours_label | escape }}</p><ul>{% for item in copy.hours %}<li>{{ item | escape }}</li>{% endfor %}</ul><p class="cv-note">{{ copy.hours_note | escape }}</p></article></div>
     <div class="cv-endnote"><span aria-hidden="true">✧</span><p>{{ copy.endnote | escape }}</p><a class="cv-text-link" href="{{ site.data.ui[page.lang].home_url | relative_url }}">{{ copy.back | escape }} <span aria-hidden="true">↗</span></a></div>
   </section>
 </main>
 <footer class="cv-wrap cv-footer product-footer"><a class="brand" href="#main"><img src="{{ '/assets/programs/chatville/icon-harin-house.png' | relative_url }}" width="32" height="32" alt="">ChatVille<span aria-hidden="true">✦</span></a><div class="product-credits business-footer">{% include business-footer.html %}</div></footer>
-<script type="application/json" id="cv-effects-copy">{{ copy.effects | jsonify }}</script>
-<script defer src="{{ '/assets/js/chatville.js' | relative_url }}"></script>

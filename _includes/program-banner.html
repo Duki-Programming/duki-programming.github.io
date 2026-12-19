@@ -45,7 +45,11 @@
       {% unless include.preview or banner_program.id == 'chartclub' %}{% if site.notifier_api_url and site.notifier_api_url != '' %}
       {% assign stats_id = banner_program.id | default: banner_program.product %}
       {% unless stats_id %}{% assign stats_id = banner_program.url | remove_first: '/' | split: '/' | first %}{% endunless %}
+      {% if stats_id == 'chatville' %}
+      <span class="program-card-stat" data-program-stats="chatville"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>{{ site.data.ui[page.lang].views }}</span><b data-program-stat="views">—</b></span>
+      {% else %}
       <span class="program-card-stat" data-program-stats="{{ stats_id | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>{{ site.data.ui[page.lang].downloads }}</span><b data-program-stat="downloads">—</b></span>
+      {% endif %}
       {% endif %}{% endunless %}
     </span>
     <span class="program-link__arrow" aria-hidden="true">↗</span>

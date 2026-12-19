@@ -1,15 +1,15 @@
 {
   "ko": {
     "skip": "본문으로 건너뛰기",
-    "status": "개발 중인 작은 픽셀 마을",
+    "status": "브라우저 체험판",
     "hero_title": "작은 마을,\n저마다의 커다란 하루.",
-    "intro": "가까워진 집들 사이로 커피 향이 나고, 강가에서는 낚싯줄이 흔들려요. 일곱 주민이 일하고, 쉬고, 오늘의 일을 기억하는 AI 생활 시뮬레이션. 그 사이를 걷고, 지켜보고, 말을 걸어요.",
+    "intro": "느티나무 아래서 책을 읽던 이웃이 저녁엔 공연장 앞에 모여요. 일곱 주민이 사는 픽셀 마을을 걷다가, 아는 얼굴을 만나면 말을 걸어 보세요.",
     "explore": "마을 둘러보기",
     "meet": "주민 만나기",
     "play": "브라우저에서 플레이",
-    "release_note": "개발 중 체험판 · 설치 없이 PC 브라우저에서 열려요. 진행 상황은 이 브라우저에 저장돼요.",
-    "closeup_alt": "새 간판을 단 개인 주택과 오사케, 바 블루아워, Jazzy Star가 모인 현재 ChatVille 마을",
-    "capture_label": "개발 중 마을 화면",
+    "release_note": "PC 브라우저에서 바로 열려요. 저장한 마을은 같은 브라우저에서 이어 할 수 있어요.",
+    "closeup_alt": "Jazzy Star와 아영이네 앞, 네 갈래 길이 만나는 느티나무 광장",
+    "capture_label": "느티나무 광장",
     "facts": [
       {
         "value": "7",
@@ -24,13 +24,8 @@
         "label": "이웃과 나누는 대화"
       }
     ],
-    "effects_on": "반짝임 켜짐",
-    "effects": {
-      "on": "반짝임 켜짐",
-      "off": "반짝임 꺼짐"
-    },
     "residents_title": "같은 마을에 살아도,\n좋아하는 하루는 다르니까.",
-    "residents_intro": "직업도 취향도 생활 리듬도 다른 일곱 사람. 낮에는 오사케를, 밤에는 바를 지키는 마스터도 함께 살아요.",
+    "residents_intro": "서윤은 마당에서 그림 소재를 찾고, 민재는 낚시를 하며 다음 글을 구상해요. 마스터는 저녁 여섯 시면 오사케에서 바 블루아워로 자리를 옮겨요.",
     "residents": [
       {
         "id": "seoyun",
@@ -69,7 +64,7 @@
         "id": "doyun",
         "name": "도윤",
         "job": "인디 기타리스트",
-        "bio": "기타를 연습하고 작은 무대에서 연주해요. 혼자 다듬은 멜로디를 이웃과 나누는 하루를 보내요.",
+        "bio": "낮이면 기타를 들고 Jazzy Star로 향해요. 로파이 공연이 끝나면 동료들과 인사를 나누고 무대를 내려와요.",
         "tags": [
           "기타",
           "연습",
@@ -110,37 +105,37 @@
         ]
       }
     ],
-    "village_title": "누가 시키지 않아도,\n하루는 흘러가요.",
-    "village_intro": "각자의 집에서 StarBugs 카페와 테라스, 오사케, 바 블루아워, Jazzy Star로. 강변의 낚시 데크와 다리, 정원을 거닐며 주민들의 하루를 만나보세요.",
-    "map_title": "지금 만들어지고 있는 마을",
+    "village_title": "느티나무에서 출발해\n어디로 가 볼까요?",
+    "village_intro": "나무다리를 건너 강변을 걷거나 자전거를 타고 신시가지로 가 보세요. 솔봉 뒷산에는 운동기구와 약수터가, 솔빛 해변에는 파도 소리와 갈매기가 기다려요.",
+    "map_title": "ChatVille 마을 지도",
     "map_expand": "마을 전체 화면 원본 보기",
-    "map_alt": "개인 주택과 네 가게, 카페 테라스, 강변 낚시 데크, 나무다리와 남쪽 정원이 있는 ChatVille 마을 전체",
-    "map_caption": "2026년 11월 8일 Unity 개발 씬에서 촬영했어요. 가까워진 집들과 새 간판, 강변과 정원의 현재 배치를 볼 수 있어요.",
+    "map_alt": "느티나무 광장을 중심으로 집과 가게 사이를 지나 카페, 텃밭, 강변 나무다리로 이어지는 네 갈래 길",
+    "map_caption": "광장에서 서쪽으로 가면 StarBugs 카페, 동쪽으로 가면 공동 텃밭이 나와요. 남쪽 길 끝에는 나무다리가 있어요.",
     "features": [
       {
         "icon": "⌂",
-        "title": "집에서 쉬는 시간",
-        "body": "작업 의자와 소파에 앉고, 밤이면 침대에 누워 이불을 덮어요. 집과 가게의 가구도 캐릭터에 맞게 다듬었어요."
+        "title": "자전거로 한 바퀴",
+        "body": "거치대에서 E로 타고 Shift로 속도를 높여 보세요. 내릴 때는 Space를 눌러요."
       },
       {
         "icon": "♫",
-        "title": "낮과 밤의 단골 가게",
-        "body": "StarBugs에서 커피 한 잔, 낮에는 오사케, 저녁에는 바 블루아워. Jazzy Star에는 음악을 나눌 무대가 있어요."
+        "title": "신시가지의 밤",
+        "body": "오락실에서는 게임기마다 다른 이야기를 읽고, 코인 노래방에서는 마음에 드는 방을 골라 보세요."
       },
       {
-        "icon": "!",
-        "title": "낚시 한 번의 이야기",
-        "body": "찌가 움직이면 느낌표! 힘을 주어 물고기를 낚거나, 놓치고 아쉬워해요. 한 번의 낚시가 하나의 기억으로 남아요."
+        "icon": "✦",
+        "title": "솔봉 뒷산",
+        "body": "철봉에 매달려 운동하고 약수터에 들러 보세요. 물가에선 밤마다 개구리 소리가 들려요."
       },
       {
         "icon": "…",
-        "title": "오늘을 기억하는 대화",
-        "body": "주민은 최근 경험과 관련된 기억을 참고해 대화해요. 생활과 기억을 저장하고, 다음에 이어서 관찰할 수 있어요."
+        "title": "이웃들의 대화",
+        "body": "둘이 이야기 중일 때는 함께 대화할 수 있어요. 창을 닫은 뒤에는 Space로 다시 열어요."
       }
     ],
-    "play_title": "잠깐 멈춰 서서,\n오늘 어땠냐고 물어보세요.",
-    "play_intro": "문을 향해 걸으면 집과 가게 안으로 이어져요. 의자 근처에서는 E로 앉거나 일어나고, 가까운 이웃에게 말을 걸어보세요.",
-    "language_note": "현재 게임 내 대화와 UI는 한국어를 기준으로 개발하고 있어요.",
+    "play_title": "먼저 광장 벤치에\n앉아 볼까요?",
+    "play_intro": "벤치 옆에서 E를 누르면 앉아요. 다시 누르면 일어납니다. 두 이웃이 이야기를 나누고 있다면 가까이 가서 Space로 끼어들어 보세요.",
+    "language_note": "게임 대화와 메뉴는 한국어로 표시돼요. 처음 저장할 때 슬롯을 고르면 다음부터 그 자리에 자동 저장돼요.",
     "controls": [
       {
         "keys": [
@@ -153,34 +148,46 @@
       },
       {
         "keys": [
-          "Shift"
-        ],
-        "action": "이동하며 1.8배 달리기"
-      },
-      {
-        "keys": [
           "E"
         ],
-        "action": "의자에 앉기 · 일어나기"
+        "action": "출입 · 앉기 · 물건 사용"
       },
       {
         "keys": [
           "Space"
         ],
-        "action": "가까운 주민에게 말 걸기"
+        "action": "말 걸기 · 자전거에서 내리기"
+      },
+      {
+        "keys": [
+          "Shift"
+        ],
+        "action": "자전거 가속"
       },
       {
         "keys": [
           "Enter",
           "Esc"
         ],
-        "action": "메시지 전송 · 대화 닫기"
+        "action": "메시지 전송 · 창 닫기"
       },
       {
         "keys": [
           "Tab"
         ],
-        "action": "마을 전체 / 가까이 보기"
+        "action": "주민 상태 보기"
+      },
+      {
+        "keys": [
+          "M"
+        ],
+        "action": "지도 켜기 · 끄기"
+      },
+      {
+        "keys": [
+          "T"
+        ],
+        "action": "전체 보기 · 가까이 보기"
       },
       {
         "keys": [
@@ -192,79 +199,77 @@
     "modes": [
       {
         "label": "LOCAL LIFE",
-        "title": "AI를 연결하지 않아도, 마을은 움직여요.",
-        "body": "기본 모드에서는 주민의 성향, 욕구, 시간에 따라 생활이 이어져요. 마을을 관찰하는 데 외부 AI 연결은 필요하지 않아요."
+        "title": "일곱 주민의 일과",
+        "body": "연결이 없어도 주민들은 배가 고프면 식사하고 피곤하면 집으로 돌아가요. 같은 시간에 광장을 지나도 매번 다른 이웃을 만나게 돼요."
       },
       {
         "label": "AI CONVERSATION",
-        "title": "게임 속 버튼으로 AI 연결.",
-        "body": "AI 연결을 켜면 주민의 행동 선택과 대화에 AI를 사용할 수 있어요. 브라우저 체험판은 ChatVille 서버를 거쳐 연결하고, 서버가 쉬는 중이거나 하루 사용량을 넘으면 주민들은 마을 규칙대로 생활을 이어가요."
+        "title": "오늘 일을 기억하는 이웃",
+        "body": "AI가 연결되면 주민들은 최근에 겪은 일을 떠올리며 대화해요. 서버에 연결할 수 없거나 하루 사용량을 다 쓰면 기본 생활 규칙으로 돌아가요."
       }
     ],
-    "development_title": "조금씩, 더 살아 있는 마을로.",
-    "development_intro": "마을과 가게, 주민의 생활 동작을 계속 다듬고 있어요. 지금 모습은 브라우저 체험판으로 만나볼 수 있고, 설치 파일은 아직 제공하지 않아요.",
-    "latest_label": "최근 반영한 것",
+    "development_title": "마을 소식",
+    "development_intro": "처음하기를 누르면 광장 남쪽에서 출발해요. 전에 저장해 둔 마을은 이어하기에서 열 수 있어요.",
+    "latest_label": "이번 업데이트",
     "latest": [
-      "설치 없이 여는 브라우저 체험판. 처음하기·이어하기를 고르는 시작 화면과 브라우저에 남는 세이브.",
-      "마을 소식: 매일 나오는 마을 신문, 주민 사이에 퍼지는 소문, 이웃의 부탁과 가까워진 정도.",
-      "마을 동쪽 끝에서 이어지는 강변 공원과 언덕 공원. 커피 수다, 피크닉, 함께 낚시, 게임의 밤처럼 주민끼리 이야기하며 즐기는 여가 11가지.",
-      "가까워진 집들과 지붕에 맞춘 간판, 나무다리·낚시 데크·정원으로 채운 강변.",
-      "StarBugs 카페와 테라스, 오사케·바 블루아워·Jazzy Star의 실내와 가구 비율 조정.",
-      "의자·소파 방향에 맞춰 앉기, 침대에서 이불을 덮고 눕기, 잘린 가구 이미지 보완.",
-      "낚싯대 던지기부터 입질·힘겨루기·성공과 실패 반응까지 이어지는 낚시와 결과 기억.",
-      "마스터를 포함한 일곱 주민, 아영의 새 모습, 생활과 기억을 저장하고 이어가는 기능."
+      "집과 가게 사이에 둥근 광장이 생겼어요. 카페와 텃밭, 북쪽 길과 나무다리가 여기서 만나요.",
+      "신시가지 한빛마트에서 카트를 밀고 다니고, 오락실과 코인 노래방에 들를 수 있어요.",
+      "자전거를 타고 건물에 들어가면 문 앞에서 내리고, 나올 때 다시 타요.",
+      "이웃들의 대화를 날짜와 시각, 참여한 주민별로 찾아 다시 읽을 수 있어요."
     ],
-    "planned_label": "계속 다듬는 중",
-    "planned": [
-      "주민별 작업·취미 동작과 가구를 사용하는 자세.",
-      "생활 경험이 이어지는 대화와 기억, 이동 중 상호작용.",
-      "브라우저 체험판의 조작·화면 구성과 모바일 화면."
-    ],
-    "planned_note": "소개한 모습은 개발판 기준이며, 세부 동작과 화면은 계속 달라질 수 있어요.",
-    "endnote": "내일은 이 마을에서 어떤 하루가 반짝일까요?",
+    "endnote": "오늘 저녁엔 누가 공연을 보러 올까요?",
     "back": "Duki Lab의 다른 프로그램 보기",
-    "map_badge": "강변 마을",
+    "map_badge": "마을 중심부",
     "scenes": [
       {
-        "image": "cafe.png",
-        "width": 1280,
-        "height": 720,
-        "title": "창가에서 마시는 커피",
-        "body": "새로 꾸민 StarBugs의 실내와 테라스에서 잠깐 쉬어가요.",
-        "alt": "StarBugs 카페 내부의 커피 머신과 카운터, 여러 방향으로 놓인 테이블과 좌석",
-        "expand": "카페 화면 원본 보기"
-      },
-      {
-        "image": "fishing.png",
-        "width": 640,
+        "image": "reading.png",
+        "width": 960,
         "height": 640,
-        "title": "입질부터 한 마리의 기억까지",
-        "body": "물고기를 낚으면 하트, 놓치면 아쉬운 몸짓. 낚시의 결과도 주민의 기억에 남아요.",
-        "alt": "강변 데크의 낚시 의자에서 물고기를 낚고 하트가 떠오른 민재",
-        "expand": "낚시 화면 원본 보기"
+        "title": "느티나무 아래 두 자리",
+        "body": "벤치와 흔들의자에 나란히 앉아 책장을 넘기는 이웃들을 만나요.",
+        "alt": "느티나무 아래 벤치와 흔들의자에서 책을 읽는 두 주민",
+        "expand": "독서 장면 크게 보기"
       },
       {
-        "image": "sleep.png",
-        "width": 1280,
-        "height": 720,
-        "title": "하루 끝에는 각자의 방으로",
-        "body": "침대에 누워 이불을 덮고 쉬어요. 소파와 의자에서도 방향에 맞춰 앉을 수 있어요.",
-        "alt": "개인 방의 침대에 누워 이불을 덮고 잠든 민재",
-        "expand": "수면 화면 원본 보기"
+        "image": "photo-booth.png",
+        "width": 960,
+        "height": 640,
+        "title": "오늘네컷 촬영실",
+        "body": "다섯 부스마다 색과 포즈가 달라요. 셔터가 눌릴 때마다 다음 포즈가 나와요.",
+        "alt": "보라색 오늘네컷 부스에서 한쪽 다리를 들고 포즈를 취한 캐릭터",
+        "expand": "사진 부스 크게 보기"
+      },
+      {
+        "image": "jazzy-star.png",
+        "width": 960,
+        "height": 640,
+        "title": "Jazzy Star의 두 무대",
+        "body": "낮에는 도윤의 로파이 공연, 저녁 여섯 시부터는 재즈 밴드가 무대에 올라요.",
+        "alt": "피아노, 트럼펫, 콘트라베이스, 색소폰, 드럼을 연주하는 재즈 밴드",
+        "expand": "재즈 공연 크게 보기"
       }
-    ]
+    ],
+    "plays_hint": "게임 로딩 완료 기준 · 같은 IP는 누적 1회",
+    "hours_label": "영업 · 공연 시간",
+    "hours": [
+      "오사케　08:00–18:00",
+      "Jazzy Star 1부　12:00–18:00 · 로파이",
+      "Jazzy Star 2부　18:00–02:00 · 재즈",
+      "바 블루아워　18:00–02:00"
+    ],
+    "hours_note": "게임 속 시간 기준이에요. 가게 앞 입간판에서도 E를 눌러 확인할 수 있어요."
   },
   "en": {
     "skip": "Skip to content",
-    "status": "A little pixel village in development",
+    "status": "Browser preview",
     "hero_title": "A little village.\nSeven lives of their own.",
-    "intro": "Coffee drifts between neighboring homes, and a fishing line sways by the river. Seven residents work, rest, and remember their day in this AI life simulation. Walk among them, watch, and say hello.",
+    "intro": "A neighbor who spent the afternoon reading under the zelkova might turn up at the jazz show tonight. Take a walk through this pixel village and get to know its seven residents.",
     "explore": "Explore the village",
     "meet": "Meet the neighbors",
     "play": "Play in your browser",
-    "release_note": "Preview in development · Opens in a desktop browser, no install. Progress is saved in this browser.",
-    "closeup_alt": "The current ChatVille neighborhood with new house signs, OhSake, Blue Hour, and Jazzy Star",
-    "capture_label": "Development scene",
+    "release_note": "Play in a desktop browser. Come back in the same browser to continue your saved game.",
+    "closeup_alt": "Four streets meet around the zelkova in front of Jazzy Star and Ayoung’s home",
+    "capture_label": "Zelkova Square",
     "facts": [
       {
         "value": "7",
@@ -279,13 +284,8 @@
         "label": "neighbor conversations"
       }
     ],
-    "effects_on": "Sparkles on",
-    "effects": {
-      "on": "Sparkles on",
-      "off": "Sparkles off"
-    },
     "residents_title": "One village.\nSeven ways to spend a day.",
-    "residents_intro": "Different jobs, favorite things, and daily rhythms. Meet seven neighbors, including the Master who runs OhSake by day and the bar at night.",
+    "residents_intro": "Seoyun looks for inspiration in the garden. Minjae plans his next essay while fishing. At six, the Master closes OhSake and walks over to Blue Hour.",
     "residents": [
       {
         "id": "seoyun",
@@ -324,7 +324,7 @@
         "id": "doyun",
         "name": "Doyun",
         "job": "Indie guitarist",
-        "bio": "He practices guitar and plays on a small stage, sharing melodies he has worked on with the people around him.",
+        "bio": "He brings his guitar to Jazzy Star for the daytime lo-fi set. He takes a bow with the other musicians before leaving the stage.",
         "tags": [
           "Guitar",
           "Practice",
@@ -365,37 +365,37 @@
         ]
       }
     ],
-    "village_title": "Nobody needs to direct\nevery little moment.",
-    "village_intro": "Step from a personal home into the StarBugs café and terrace, OhSake, Blue Hour, or Jazzy Star. Follow the riverside fishing deck, wooden bridge, and garden paths to see the day unfold.",
-    "map_title": "The village taking shape",
+    "village_title": "Where will you go\nfrom the square?",
+    "village_intro": "Cross the wooden bridge, cycle to New Town, or try the exercise bars by the spring on Solbong Hill. At Solbit Beach, listen for gulls above the waves.",
+    "map_title": "ChatVille village map",
     "map_expand": "View the full-size village image",
-    "map_alt": "ChatVille with individual homes, four shops, a café terrace, riverside fishing deck, wooden bridge, and southern gardens",
-    "map_caption": "Captured from the Unity development scene on November 8, 2026. See the closer homes, new signs, riverside, and garden layout as they look today.",
+    "map_alt": "Streets from Zelkova Square lead past homes and shops to the café, garden and riverside bridge",
+    "map_caption": "Head west for StarBugs, east for the community garden or south for the wooden bridge.",
     "features": [
       {
         "icon": "⌂",
-        "title": "Time at home",
-        "body": "Sit at a desk or settle on a sofa, then lie under the covers at night. Furniture and interiors have been refined around the characters."
+        "title": "By bike",
+        "body": "Press E by a rack to take a bike. Hold Shift to speed up and press Space to get off."
       },
       {
         "icon": "♫",
-        "title": "Familiar places, day and night",
-        "body": "Coffee at StarBugs, OhSake by day, and Blue Hour in the evening. Jazzy Star offers a stage for sharing music."
+        "title": "New Town at night",
+        "body": "Read the story on each arcade cabinet, then pick a room at the coin karaoke bar."
       },
       {
-        "icon": "!",
-        "title": "One cast, one story",
-        "body": "A bite brings an exclamation mark. Reel in a fish or watch it escape, then react with joy or disappointment. Each attempt becomes a memory."
+        "icon": "✦",
+        "title": "Solbong Hill",
+        "body": "Try a pull-up, then stop at the spring. Listen for frogs near the water after dark."
       },
       {
         "icon": "…",
-        "title": "A day worth remembering",
-        "body": "Residents draw on relevant memories and recent experiences in conversation. Save their daily life and memories to keep watching another time."
+        "title": "Overheard in town",
+        "body": "Join two neighbors in conversation. If you close the chat, press Space nearby to reopen it."
       }
     ],
-    "play_title": "Stop for a moment.\nAsk about their day.",
-    "play_intro": "Walk toward a door to enter a home or shop. Press E near a chair to sit or stand, then say hello to a nearby neighbor.",
-    "language_note": "The game interface and conversations are currently being developed in Korean.",
+    "play_title": "Take a seat\nunder the tree.",
+    "play_intro": "Press E beside a bench to sit down and press it again to stand. If you spot two neighbors chatting, go over and press Space to join them.",
+    "language_note": "The game menus and conversations are in Korean. Choose a slot on your first save. The game will autosave there from then on.",
     "controls": [
       {
         "keys": [
@@ -404,122 +404,132 @@
           "S",
           "D"
         ],
-        "action": "Move · arrow keys also work"
-      },
-      {
-        "keys": [
-          "Shift"
-        ],
-        "action": "Run at 1.8× while moving"
+        "action": "Move or use the arrow keys"
       },
       {
         "keys": [
           "E"
         ],
-        "action": "Sit down · stand up"
+        "action": "Use doors, seats and objects"
       },
       {
         "keys": [
           "Space"
         ],
-        "action": "Talk to a nearby resident"
+        "action": "Talk or dismount"
+      },
+      {
+        "keys": [
+          "Shift"
+        ],
+        "action": "Cycle faster"
       },
       {
         "keys": [
           "Enter",
           "Esc"
         ],
-        "action": "Send a message · close chat"
+        "action": "Send a message or close a window"
       },
       {
         "keys": [
           "Tab"
         ],
-        "action": "Village overview / close view"
+        "action": "View resident status"
+      },
+      {
+        "keys": [
+          "M"
+        ],
+        "action": "Toggle map"
+      },
+      {
+        "keys": [
+          "T"
+        ],
+        "action": "Toggle overview"
       },
       {
         "keys": [
           "Wheel"
         ],
-        "action": "Zoom in and out"
+        "action": "Zoom in or out"
       }
     ],
     "modes": [
       {
         "label": "LOCAL LIFE",
-        "title": "Life continues without an AI connection.",
-        "body": "In the default mode, residents follow their preferences, needs, and the time of day. Watching village life does not require an external AI connection."
+        "title": "Seven daily routines",
+        "body": "Even with AI off, residents eat when they’re hungry and head home when they’re tired. You might see a different face each time you pass the square."
       },
       {
         "label": "AI CONVERSATION",
-        "title": "Connect AI from inside the game.",
-        "body": "The AI button enables AI-assisted choices and conversations. The browser preview connects through the ChatVille server; when the server is resting or the daily limit is reached, residents carry on by the village rules."
+        "title": "Neighbors who remember",
+        "body": "When AI is connected, neighbors can draw on recent experiences in conversation. If the server is unavailable or the daily limit is reached, their usual routines continue."
       }
     ],
-    "development_title": "A little more life, day by day.",
-    "development_intro": "The village, shops, and everyday animations are still growing. You can visit the current state in the browser preview; installation files are not available yet.",
-    "latest_label": "Recently added",
+    "development_title": "Village news",
+    "development_intro": "New games begin just south of the tree. Choose Continue to return to a village you saved earlier.",
+    "latest_label": "Latest update",
     "latest": [
-      "A browser preview that opens without installing, with a start screen for new and continued villages and saves kept in your browser.",
-      "Village news: a daily paper, rumors that travel between neighbors, small requests, and a sense of how close you have become.",
-      "A riverside park and a hill park at the east end of the village, and eleven kinds of leisure residents share while they chat, from coffee talks and picnics to fishing together and game nights.",
-      "Closer homes with roof-aligned signs, a wooden bridge, fishing deck, and riverside gardens.",
-      "StarBugs café and terrace, with refined room and furniture proportions in OhSake, Blue Hour, and Jazzy Star.",
-      "Direction-aware chair and sofa seating, lying under bedcovers, and restored furniture artwork.",
-      "A fishing sequence from casting and a bite to reeling, success or disappointment, and a memory of the result.",
-      "Seven residents including the Master, a new look for Ayoung, and saved daily life and memories."
+      "Four streets meet at a new circular plaza around the zelkova.",
+      "Push a cart through Hanbit Mart, play at the arcade and visit the coin karaoke rooms in New Town.",
+      "Ride up to a door and you’ll dismount as you enter. Your bike is ready when you leave.",
+      "Find conversations by day, time and who took part. Open one to read it again."
     ],
-    "planned_label": "Still being refined",
-    "planned": [
-      "Personal work and hobby animations, and how residents use their furniture.",
-      "Conversations, memories, and interactions that grow out of everyday experiences.",
-      "Controls, screen layouts, and mobile screens for the browser preview."
-    ],
-    "planned_note": "These scenes come from a development build. Details of the behavior and presentation may change.",
-    "endnote": "What kind of day will sparkle here tomorrow?",
+    "endnote": "Who will turn up for tonight’s show?",
     "back": "Explore more from Duki Lab",
-    "map_badge": "Riverside village",
+    "map_badge": "Village center",
     "scenes": [
       {
-        "image": "cafe.png",
-        "width": 1280,
-        "height": 720,
-        "title": "Coffee by the window",
-        "body": "Take a break in the new StarBugs interior or out on its terrace.",
-        "alt": "The StarBugs café interior with an espresso machine, counter, tables, and seating",
-        "expand": "View the full-size café scene"
-      },
-      {
-        "image": "fishing.png",
-        "width": 640,
+        "image": "reading.png",
+        "width": 960,
         "height": 640,
-        "title": "From a bite to a memory",
-        "body": "A catch brings a heart; an escape brings disappointment. The result stays in the resident’s memory.",
-        "alt": "Minjae catches a fish from a chair on the riverside deck, with a heart above him",
-        "expand": "View the full-size fishing scene"
+        "title": "Two seats in the shade",
+        "body": "On the bench and in the rocking chair, two neighbors are lost in their books.",
+        "alt": "Two residents reading beneath the zelkova",
+        "expand": "View the reading spot"
       },
       {
-        "image": "sleep.png",
-        "width": 1280,
-        "height": 720,
-        "title": "Back home at the end of the day",
-        "body": "Lie down under the covers, or take a seat on a sofa or chair facing the right way.",
-        "alt": "Minjae asleep under the covers in the bed in his own room",
-        "expand": "View the full-size sleeping scene"
+        "image": "photo-booth.png",
+        "width": 960,
+        "height": 640,
+        "title": "Four shots at the studio",
+        "body": "Pick one of five colored booths. Each has its own poses and you strike a new one with each click.",
+        "alt": "A character balancing on one foot inside the purple photo booth",
+        "expand": "View the photo booth"
+      },
+      {
+        "image": "jazzy-star.png",
+        "width": 960,
+        "height": 640,
+        "title": "Two sets at Jazzy Star",
+        "body": "Doyun plays the daytime lo-fi set. At 18:00 the jazz band takes the stage.",
+        "alt": "Jazz musicians playing piano, trumpet, double bass, saxophone and drums",
+        "expand": "View the jazz set"
       }
-    ]
+    ],
+    "plays_hint": "Game loaded successfully · each IP counted once",
+    "hours_label": "Opening hours and live sets",
+    "hours": [
+      "OhSake　08:00–18:00",
+      "Jazzy Star　12:00–18:00 · Lo-Fi",
+      "Jazzy Star　18:00–02:00 · Jazz",
+      "Blue Hour　18:00–02:00"
+    ],
+    "hours_note": "All hours follow the village clock. Press E by the sign outside each venue to check its hours."
   },
   "ja": {
     "skip": "本文へスキップ",
-    "status": "開発中の小さなピクセルの村",
+    "status": "ブラウザ体験版",
     "hero_title": "小さな村で、\nそれぞれの一日を。",
-    "intro": "近くなった家々の間にコーヒーの香りが漂い、川辺では釣り糸が揺れます。7人の住民が働き、休み、一日の出来事を覚えていくAI生活シミュレーション。歩いて、眺めて、話しかけてみましょう。",
+    "intro": "昼間にケヤキの下で本を読んでいたあの人と、夜のライブでまた会うかも。7人が暮らすドット絵の村を歩いて、気になる人に声をかけてみましょう。",
     "explore": "村を見てみる",
     "meet": "住民に会う",
     "play": "ブラウザでプレイ",
-    "release_note": "開発中の体験版 · インストール不要で、PCのブラウザで開けます。進行状況はこのブラウザに保存されます。",
-    "closeup_alt": "新しい看板を付けた家々と、オサケ、ブルーアワー、Jazzy Starが並ぶ現在のChatVille",
-    "capture_label": "開発中の村の画面",
+    "release_note": "PCのブラウザで遊べます。続きは保存したブラウザからどうぞ。",
+    "closeup_alt": "Jazzy Starとアヨンの家の前で、四つの道が合流するケヤキ広場",
+    "capture_label": "ケヤキ広場",
     "facts": [
       {
         "value": "7",
@@ -534,13 +544,8 @@
         "label": "住民との会話"
       }
     ],
-    "effects_on": "きらめき ON",
-    "effects": {
-      "on": "きらめき ON",
-      "off": "きらめき OFF"
-    },
     "residents_title": "同じ村でも、\n好きな一日はそれぞれ。",
-    "residents_intro": "仕事も、好みも、暮らしのリズムも違う7人。昼はオサケ、夜はバーを営むマスターも暮らしています。",
+    "residents_intro": "ソユンは庭で絵の題材を探し、ミンジェは釣りをしながら次のエッセイを考えます。夕方6時になると、マスターはオサケからバー・ブルーアワーへ向かいます。",
     "residents": [
       {
         "id": "seoyun",
@@ -579,7 +584,7 @@
         "id": "doyun",
         "name": "ドユン",
         "job": "インディーズのギタリスト",
-        "bio": "ギターを練習し、小さなステージで演奏します。一人で磨いたメロディーを、近所の人たちと分かち合います。",
+        "bio": "昼にはギターを持ってJazzy Starへ。ローファイの演奏が終わると、仲間と一緒にお辞儀をしてステージを降ります。",
         "tags": [
           "ギター",
           "練習",
@@ -620,37 +625,37 @@
         ]
       }
     ],
-    "village_title": "誰かが指示しなくても、\n一日は流れていきます。",
-    "village_intro": "それぞれの家から、StarBugsのカフェとテラス、オサケ、ブルーアワー、Jazzy Starへ。川辺の釣りデッキや木の橋、庭の小道で住民の一日を見つけましょう。",
-    "map_title": "いま、できあがっていく村",
+    "village_title": "ケヤキ広場から、\nどこへ行こう。",
+    "village_intro": "木の橋を渡って川辺を歩いたり、自転車で新市街に出かけたり。ソルボンの裏山には運動器具と湧き水があり、ソルビッ海岸では波の音にカモメの声が重なります。",
+    "map_title": "ChatVilleの村の地図",
     "map_expand": "村の全体画像を原寸で見る",
-    "map_alt": "家々と4つのお店、カフェテラス、川辺の釣りデッキ、木の橋、南側の庭があるChatVille全体図",
-    "map_caption": "2026年11月8日にUnityの開発シーンから撮影。近くなった家々、新しい看板、川辺や庭の現在の配置が見られます。",
+    "map_alt": "ケヤキ広場を中心に、家や店の間を通ってカフェ、共同菜園、川の木橋へ続く道",
+    "map_caption": "広場の西にはカフェStarBugs、東には共同菜園があります。南へ進むと木の橋に出ます。",
     "features": [
       {
         "icon": "⌂",
-        "title": "家で過ごすひととき",
-        "body": "机の椅子やソファに座り、夜はベッドで布団に入ります。家具や室内の大きさもキャラクターに合わせて整えました。"
+        "title": "自転車でひと回り",
+        "body": "駐輪場でEを押して自転車に乗ります。Shiftで加速し、Spaceで降ります。"
       },
       {
         "icon": "♫",
-        "title": "昼と夜のおなじみのお店",
-        "body": "StarBugsでコーヒー、昼はオサケ、夜はブルーアワーへ。Jazzy Starには音楽を分かち合うステージがあります。"
+        "title": "夜の新市街",
+        "body": "ゲーム機ごとに違う物語があります。コインカラオケでは好きな部屋を選んでみましょう。"
       },
       {
-        "icon": "!",
-        "title": "一回の釣りが、ひとつの話に",
-        "body": "アタリが来たらビックリマーク。魚を引き上げて喜んだり、逃してがっかりしたり。一回の釣りがひとつの記憶になります。"
+        "icon": "✦",
+        "title": "ソルボンの裏山",
+        "body": "鉄棒で運動したら湧き水のそばでひと休み。夜の水辺からはカエルの声が聞こえます。"
       },
       {
         "icon": "…",
-        "title": "今日を覚えている会話",
-        "body": "最近の経験や関連する記憶をもとに住民が会話します。暮らしと記憶を保存して、また続きを見守れます。"
+        "title": "住民同士の会話",
+        "body": "話している2人の輪に入れます。会話を閉じた後は、そばでSpaceを押すともう一度開けます。"
       }
     ],
-    "play_title": "少し立ち止まって、\n今日のことを聞いてみよう。",
-    "play_intro": "ドアに向かって歩くと家やお店に入れます。椅子の近くではEで座る・立つを切り替えて、近くの住民に話しかけてみましょう。",
-    "language_note": "現在、ゲーム内の会話とUIは韓国語を基準に開発しています。",
+    "play_title": "木の下で、\nちょっとひと休み。",
+    "play_intro": "ベンチのそばでEを押すと座り、もう一度押すと立ち上がります。2人で話している住民に近づいて、Spaceで会話に加わってみましょう。",
+    "language_note": "ゲーム内のメニューと会話は韓国語です。最初に保存先を選ぶと、次からは同じ場所に自動保存されます。",
     "controls": [
       {
         "keys": [
@@ -659,109 +664,119 @@
           "S",
           "D"
         ],
-        "action": "移動 · 矢印キーも対応"
-      },
-      {
-        "keys": [
-          "Shift"
-        ],
-        "action": "移動中に1.8倍で走る"
+        "action": "移動・矢印キーも使用可"
       },
       {
         "keys": [
           "E"
         ],
-        "action": "椅子に座る · 立つ"
+        "action": "出入り・着席・道具を使う"
       },
       {
         "keys": [
           "Space"
         ],
-        "action": "近くの住民に話しかける"
+        "action": "話しかける・自転車を降りる"
+      },
+      {
+        "keys": [
+          "Shift"
+        ],
+        "action": "自転車で加速"
       },
       {
         "keys": [
           "Enter",
           "Esc"
         ],
-        "action": "送信 · 会話を閉じる"
+        "action": "送信・ウィンドウを閉じる"
       },
       {
         "keys": [
           "Tab"
         ],
-        "action": "村全体 / 近くを見る"
+        "action": "住民の状態を確認"
+      },
+      {
+        "keys": [
+          "M"
+        ],
+        "action": "地図を開く・閉じる"
+      },
+      {
+        "keys": [
+          "T"
+        ],
+        "action": "全体表示の切り替え"
       },
       {
         "keys": [
           "Wheel"
         ],
-        "action": "カメラの拡大・縮小"
+        "action": "拡大・縮小"
       }
     ],
     "modes": [
       {
         "label": "LOCAL LIFE",
-        "title": "AIをつながなくても、村は動きます。",
-        "body": "基本モードでは、住民の好み、欲求、時間に合わせて暮らしが続きます。村を眺めるだけなら外部AIへの接続は不要です。"
+        "title": "7人それぞれの暮らし",
+        "body": "AIがオフでも、おなかがすけば食事をし、疲れたら家に帰ります。同じ時間に広場を歩いても、出会う顔ぶれは日によって変わります。"
       },
       {
         "label": "AI CONVERSATION",
-        "title": "ゲーム内のボタンからAIに接続。",
-        "body": "AI接続を有効にすると、行動の選択や会話にAIを使えます。ブラウザ体験版はChatVilleサーバーを通して接続し、サーバーが休止中のときや1日の上限に達したときは、住民は村のルールに沿って暮らしを続けます。"
+        "title": "今日の出来事を覚えている住民",
+        "body": "AIにつながっていると、住民は最近の体験を思い出しながら話します。接続できないときや1日の上限に達したときも、普段の生活は続きます。"
       }
     ],
-    "development_title": "少しずつ、暮らしが息づく村へ。",
-    "development_intro": "村やお店、日常の動きを少しずつ磨いています。現在の様子はブラウザ体験版でご覧いただけます。インストールファイルはまだ公開していません。",
-    "latest_label": "最近追加したこと",
+    "development_title": "村のお知らせ",
+    "development_intro": "新しいゲームは広場の南側から始まります。保存した村には「続きから」で戻れます。",
+    "latest_label": "最近のアップデート",
     "latest": [
-      "インストール不要のブラウザ体験版。はじめから・つづきからを選ぶスタート画面と、ブラウザに残るセーブ。",
-      "村のたより: 毎日の村新聞、住民の間に広がるうわさ、ご近所からの頼まれごと、親しさの目安。",
-      "村の東の端から行ける川辺の公園と丘の公園。コーヒーのおしゃべり、ピクニック、一緒に釣り、ゲームの夜など、住民同士が話しながら楽しむ11の余暇。",
-      "近くなった家々と屋根に合わせた看板、木の橋・釣りデッキ・川辺の庭。",
-      "StarBugsのカフェとテラス、オサケ・ブルーアワー・Jazzy Starの室内や家具の大きさを調整。",
-      "椅子やソファの向きに合った座り方、布団に入って横になる動き、欠けていた家具の画像を補修。",
-      "釣り糸を投げ、アタリに反応し、魚を引き上げる一連の動作。成功や失敗の反応と、その結果の記憶。",
-      "マスターを含む7人の住民、アヨンの新しい姿、暮らしと記憶を保存して続ける機能。"
+      "家並みの間に、東西南北の道が集まる丸い広場ができました。",
+      "新市街のハンビットマートではカートを押して買い物気分。ゲームセンターやコインカラオケにも立ち寄れます。",
+      "自転車に乗ったまま建物に入ると自動で降り、外に出るとまた乗れます。",
+      "住民同士の会話を日付、時刻、話した相手から探して読み返せます。"
     ],
-    "planned_label": "引き続き調整中",
-    "planned": [
-      "住民ごとの仕事・趣味の動きと、家具を使う姿勢。",
-      "日常の経験から続く会話や記憶、移動中の交流。",
-      "ブラウザ体験版の操作・画面構成と、モバイル画面の調整。"
-    ],
-    "planned_note": "開発版の画面です。細かな動作や見た目は今後変わる場合があります。",
-    "endnote": "明日は、この村でどんな一日がきらめくでしょう。",
+    "endnote": "今夜のライブには、誰が来るでしょう。",
     "back": "Duki Labのほかのプログラムを見る",
-    "map_badge": "川辺の村",
+    "map_badge": "村の中心部",
     "scenes": [
       {
-        "image": "cafe.png",
-        "width": 1280,
-        "height": 720,
-        "title": "窓辺で飲むコーヒー",
-        "body": "新しく整えたStarBugsの店内やテラスで、少しひと休み。",
-        "alt": "エスプレッソマシンとカウンター、テーブルや座席が並ぶStarBugsの店内",
-        "expand": "カフェの画面を原寸で見る"
-      },
-      {
-        "image": "fishing.png",
-        "width": 640,
+        "image": "reading.png",
+        "width": 960,
         "height": 640,
-        "title": "アタリから、ひとつの記憶へ",
-        "body": "釣れたらハート、逃したらがっかり。結果も住民の記憶に残ります。",
-        "alt": "川辺のデッキの椅子で魚を釣り、頭上にハートが浮かぶミンジェ",
-        "expand": "釣りの画面を原寸で見る"
+        "title": "木陰の読書席",
+        "body": "ベンチとロッキングチェアに並んで座り、本のページをめくる住民たち。",
+        "alt": "ケヤキの下で読書する2人の住民",
+        "expand": "読書の様子を拡大"
       },
       {
-        "image": "sleep.png",
-        "width": 1280,
-        "height": 720,
-        "title": "一日の終わりは自分の部屋へ",
-        "body": "ベッドで布団に入り、ひと休み。ソファや椅子でも向きに合わせて座れます。",
-        "alt": "自分の部屋のベッドで布団をかけて眠るミンジェ",
-        "expand": "睡眠の画面を原寸で見る"
+        "image": "photo-booth.png",
+        "width": 960,
+        "height": 640,
+        "title": "4コマ写真館",
+        "body": "色の違う5つのブースにはそれぞれのポーズがあり、シャッターを切るたびにポーズが変わります。",
+        "alt": "紫の撮影ブースで片足を上げてポーズをとる主人公",
+        "expand": "撮影ブースを拡大"
+      },
+      {
+        "image": "jazzy-star.png",
+        "width": 960,
+        "height": 640,
+        "title": "Jazzy Starの二つの公演",
+        "body": "昼はドユンのローファイ。18時からはジャズバンドがステージに上がります。",
+        "alt": "ピアノ、トランペット、コントラバス、サックス、ドラムを演奏するジャズバンド",
+        "expand": "ジャズ公演を拡大"
       }
-    ]
+    ],
+    "plays_hint": "ゲームの読み込み完了時に集計・同じIPは1回のみ",
+    "hours_label": "営業時間と公演時間",
+    "hours": [
+      "オサケ　08:00–18:00",
+      "Jazzy Star　12:00–18:00・ローファイ",
+      "Jazzy Star　18:00–02:00・ジャズ",
+      "ブルーアワー　18:00–02:00"
+    ],
+    "hours_note": "ゲーム内の時刻です。店先の立て看板のそばでEを押しても確認できます。"
   }
 }

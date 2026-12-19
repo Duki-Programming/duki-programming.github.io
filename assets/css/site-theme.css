@@ -72,7 +72,7 @@ html[data-theme="light"] :is(.doro-map-controls button[aria-selected="true"],.do
 
 html[data-theme="light"] :is(.cv-wordmark,.cv-facts strong,.cv-endnote>p,.cv-controls dd) { color:var(--text); }
 html[data-theme="light"] :is(.cv-wordmark>span,.cv-pixel-star,.cv-feature-icon,.cv-endnote>span,.cv-footer .brand>span) { color:#9a7432; }
-html[data-theme="light"] :is(.cv-status,.cv-effects,.cv-tags span) { background:var(--surface); border-color:var(--line-strong); color:var(--accent); }
+html[data-theme="light"] :is(.cv-status,.cv-tags span) { background:var(--surface); border-color:var(--line-strong); color:var(--accent); }
 html[data-theme="light"] :is(.cv-release-note,.cv-resident-number,.cv-panel-intro,.cv-note,.cv-update-label time) { color:var(--muted); }
 html[data-theme="light"] :is(.cv-window,.cv-map,.cv-resident,.cv-play-panel) { background:var(--surface); border-color:var(--line-strong); }
 html[data-theme="light"] :is(.cv-window-bar,.cv-window figcaption,.cv-window figcaption>time,.cv-map-heading,.cv-map-heading>span:last-child) { color:var(--muted); }

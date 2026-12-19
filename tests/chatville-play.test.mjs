@@ -17,6 +17,14 @@ test('every ChatVille page offers the browser preview and no longer says it is i
   assert.equal((actions.match(/href="\/chatville\/game\/"/g)||[]).length,1,`${url}: one play link`);
   assert.ok(actions.includes(copy[lang].play),`${url}: play label`);
   assert.ok(actions.indexOf('/chatville/game/')<actions.indexOf('#village'),`${url}: play comes first`);
+  assert.doesNotMatch(html,/data-effects-toggle|cv-effects|\/js\/chatville\.js|반짝임 켜짐/);
+  assert.equal((html.match(/data-program-stats="chatville"/g)||[]).length,1,url);
+  assert.deepEqual([...html.matchAll(/data-program-stat="(\w+)"/g)].map(m=>m[1]),['visitors','views','plays']);
+  assert.ok(html.includes(copy[lang].plays_hint),url);
+  for(const name of ['reading','photo-booth','jazzy-star']){
+   assert.ok(html.includes('/assets/programs/chatville/'+name+'.png'),url);
+   assert.ok(existsSync(path.join(root,'assets/programs/chatville',name+'.png')));
+  }
   assert.match(html,/data-release-state="preview"/);
   assert.doesNotMatch(html,/소개만 공개|Introduction only|紹介のみ/);
   assert.doesNotMatch(html,/로컬 서버 설정|local server setup|ローカルサーバーの設定/);
@@ -29,6 +37,8 @@ test('a published ChatVille game folder is complete and keeps secrets out',()=>{
  const html=read(path.join(game,'index.html')), config=read(path.join(game,'config.js'));
  const versions=JSON.parse(read(path.join(game,'runtime-versions.json')));
  assert.match(html,/<script src="config\.js"><\/script>/);
+ assert.match(html,/src="\.\.\/\.\.\/assets\/js\/chatville-plays\.js"/);
+ assert.match(html,/window\.chatvilleInstance = instance;\s*window\.dispatchEvent\(new Event\("chatville-ready"\)\)/);
  assert.match(config,/window\.CHATVILLE_CONFIG\s*=\s*Object\.freeze\(/);
  const settings=JSON.parse(config.match(/Object\.freeze\((\{[^\n]*\})\);/)?.[1] ?? 'null');
  assert.ok(settings,'config.js holds one settings object');

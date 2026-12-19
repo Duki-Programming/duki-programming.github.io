@@ -10,8 +10,8 @@
       {
         "title": "수집하는 정보와 목적",
         "paragraphs": [
-          "프로그램 소개 페이지 방문, 다운로드 및 좋아요 이용 시 IP 주소, 접속 시각, 페이지·프로그램, 이용 행동, 다운로드 대상 운영체제를 자동으로 처리합니다. 좋아요 중복 방지를 위한 IP 기반 식별값도 생성합니다.",
-          "방문자·조회·다운로드 통계, 중복 집계 방지와 서비스 운영 확인에 사용합니다. 이메일 문의 시에는 이메일 주소와 문의 내용을 처리합니다."
+          "프로그램 소개 페이지 방문, 웹 게임 실행, 다운로드 및 좋아요 이용 시 IP 주소, 접속 시각, 페이지·프로그램, 이용 행동, 다운로드 대상 운영체제를 자동으로 처리합니다. 좋아요 중복 방지를 위한 IP 기반 식별값도 생성합니다.",
+          "방문자·조회·게임 플레이·다운로드 통계, 중복 집계 방지와 서비스 운영 확인에 사용합니다. 이메일 문의 시에는 이메일 주소와 문의 내용을 처리합니다."
         ]
       },
       {
@@ -29,7 +29,7 @@
       {
         "title": "공개 범위와 외부 서비스",
         "paragraphs": [
-          "웹에는 방문자·조회·다운로드·좋아요 합계만 표시합니다. IP와 개별 접속 기록은 공개하지 않으며, 운영자의 인증된 관리 기능에서만 확인합니다.",
+          "웹에는 방문자·조회·게임 플레이·다운로드·좋아요 합계만 표시합니다. IP와 개별 접속 기록은 공개하지 않으며, 운영자의 인증된 관리 기능에서만 확인합니다.",
           "Cloudflare Inc.는 통계 처리·저장, GitHub Inc.는 웹사이트 호스팅·파일 배포, Google LLC는 광고 제공과 문의 이메일 운영을 담당합니다. 이들 서비스의 인프라에 따라 정보가 국외에서 처리·보관될 수 있습니다. 아래 각 제공자의 정책을 함께 확인할 수 있습니다."
         ],
         "links": [
@@ -96,8 +96,8 @@
       {
         "title": "Information and purposes",
         "paragraphs": [
-          "When you visit product pages, click downloads, or use likes, we automatically process IP addresses, timestamps, pages and product identifiers, actions, and the operating system targeted by a download. We also create an IP-based identifier to prevent duplicate likes.",
-          "We use this information for visitor, view, and download statistics, deduplication, and operating the service. Email inquiries include your email address and message."
+          "When you visit product pages, launch web games, click downloads, or use likes, we automatically process IP addresses, timestamps, pages and product identifiers, actions, and the operating system targeted by a download. We also create an IP-based identifier to prevent duplicate likes.",
+          "We use this information for visitor, view, game play, and download statistics, deduplication, and operating the service. Email inquiries include your email address and message."
         ]
       },
       {
@@ -115,7 +115,7 @@
       {
         "title": "Disclosure and service providers",
         "paragraphs": [
-          "Public pages show aggregate visitors, views, downloads, and likes only. IP addresses and individual activity records are restricted to authenticated administration.",
+          "Public pages show aggregate visitors, views, game plays, downloads, and likes only. IP addresses and individual activity records are restricted to authenticated administration.",
           "Cloudflare, Inc. processes and stores statistics; GitHub, Inc. hosts the website and download files; Google LLC provides advertising and inquiry email hosting. Information may be processed or stored outside your country through their infrastructure. Their policies are linked below."
         ],
         "links": [
@@ -182,8 +182,8 @@
       {
         "title": "収集する情報と利用目的",
         "paragraphs": [
-          "製品ページの閲覧、ダウンロードのクリック、いいねの利用時に、IPアドレス、日時、ページと製品の識別子、操作内容、ダウンロード対象のOSを自動的に処理します。いいねの重複を防ぐため、IPアドレスを基にした識別子も作成します。",
-          "これらの情報は訪問者数・閲覧数・ダウンロード数の統計、重複の除外、サービス運営に利用します。メールでのお問い合わせには、メールアドレスとメッセージ内容が含まれます。"
+          "製品ページの閲覧、ウェブゲームの起動、ダウンロードのクリック、いいねの利用時に、IPアドレス、日時、ページと製品の識別子、操作内容、ダウンロード対象のOSを自動的に処理します。いいねの重複を防ぐため、IPアドレスを基にした識別子も作成します。",
+          "これらの情報は訪問者数・閲覧数・ゲームのプレイ数・ダウンロード数の統計、重複の除外、サービス運営に利用します。メールでのお問い合わせには、メールアドレスとメッセージ内容が含まれます。"
         ]
       },
       {
@@ -201,7 +201,7 @@
       {
         "title": "公開する情報と外部事業者",
         "paragraphs": [
-          "公開ページには訪問者数・閲覧数・ダウンロード数・いいねの集計値のみを表示します。IPアドレスと個別の操作記録は、認証された管理者のみが閲覧できます。",
+          "公開ページには訪問者数・閲覧数・ゲームのプレイ数・ダウンロード数・いいねの集計値のみを表示します。IPアドレスと個別の操作記録は、認証された管理者のみが閲覧できます。",
           "Cloudflare, Inc.は統計の処理と保存、GitHub, Inc.はサイトとダウンロードファイルのホスティング、Google LLCは広告と問い合わせメールのホスティングを提供します。各社の基盤により、情報が国外で処理・保存される場合があります。各社のポリシーは下記をご覧ください。"
         ],
         "links": [

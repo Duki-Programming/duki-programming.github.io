@@ -116,12 +116,13 @@
       }
     </style>
     <script src="config.js"></script>
+    <script defer src="../../assets/js/chatville-plays.js"></script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ChatVille">
     <meta property="og:title" content="ChatVille">
-    <meta property="og:description" content="작은 마을, 저마다의 커다란 하루. 이웃들의 하루를 지켜보고 말을 걸어 보세요.">
+    <meta property="og:description" content="느티나무 광장에서 일곱 이웃을 만나고, 자전거로 신시가지를 누비고, Jazzy Star에서 저녁 공연을 즐겨 보세요.">
     <meta property="og:url" content="https://duki-programming.github.io/chatville/game/">
-    <meta property="og:image" content="https://duki-programming.github.io/assets/programs/chatville/neighborhood.png">
+    <meta property="og:image" content="https://duki-programming.github.io/assets/programs/chatville/neighborhood.png?v=20261219">
     <meta name="twitter:card" content="summary_large_image">
   </head>
   <body>
@@ -190,6 +191,7 @@
           }).then(function (instance) {
             loading.style.display = "none";
             window.chatvilleInstance = instance;
+            window.dispatchEvent(new Event("chatville-ready"));
             canvas.focus();
           }).catch(function (message) {
             showError("게임을 시작하지 못했습니다. " + message);

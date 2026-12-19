@@ -54,5 +54,6 @@
   const schedule = fresh => { clearTimeout(timer); timer = setTimeout(() => update(fresh), 180); };
   window.addEventListener('program-stats-updated', () => schedule(true));
   window.addEventListener('online', () => schedule(true));
+  window.addEventListener('pageshow', event => { if (event.persisted) schedule(true); });
   schedule(false);
 })();
