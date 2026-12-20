@@ -22,7 +22,7 @@
     </div>
     <figure class="cv-window">
       <div class="cv-window-bar"><span><i></i><i></i><i></i></span><span>CHATVILLE / A LITTLE WORLD</span><span aria-hidden="true">✧</span></div>
-      <img class="cv-game-image" src="{{ '/assets/programs/chatville/neighborhood.png' | relative_url }}?v=20261219" width="1280" height="720" alt="{{ copy.closeup_alt | escape }}" fetchpriority="high">
+      <img class="cv-game-image" src="{{ '/assets/programs/chatville/neighborhood.png' | relative_url }}?v=20261220" width="1280" height="720" alt="{{ copy.closeup_alt | escape }}" fetchpriority="high">
       <figcaption><span class="cv-live-dot" aria-hidden="true"></span>{{ copy.capture_label | escape }}<time datetime="2026-12-19">2026.12.19</time></figcaption>
       <div class="cv-window-glint" aria-hidden="true">✦</div>
     </figure>
@@ -47,10 +47,10 @@
 
   <section id="village" class="cv-section cv-wrap" aria-labelledby="village-title">
     <div class="cv-section-heading"><div><p class="cv-eyebrow">A DAY IN CHATVILLE</p><h2 id="village-title">{{ copy.village_title | escape | newline_to_br }}</h2></div><p>{{ copy.village_intro | escape }}</p></div>
-    <figure class="cv-map"><div class="cv-map-heading"><span><span aria-hidden="true">⌘</span> {{ copy.map_title | escape }}</span><span>{{ copy.map_badge | escape }}</span></div><a href="{{ '/assets/programs/chatville/village.png' | relative_url }}?v=20261219" aria-label="{{ copy.map_expand | escape }}"><img src="{{ '/assets/programs/chatville/village.png' | relative_url }}?v=20261219" width="1440" height="992" loading="lazy" alt="{{ copy.map_alt | escape }}"></a><figcaption>{{ copy.map_caption | escape }}</figcaption></figure>
+    <figure class="cv-map"><div class="cv-map-heading"><span><span aria-hidden="true">⌘</span> {{ copy.map_title | escape }}</span><span>{{ copy.map_badge | escape }}</span></div><a href="{{ '/assets/programs/chatville/village.png' | relative_url }}?v=20261220" aria-label="{{ copy.map_expand | escape }}"><img src="{{ '/assets/programs/chatville/village.png' | relative_url }}?v=20261220" width="1440" height="992" loading="lazy" alt="{{ copy.map_alt | escape }}"></a><figcaption>{{ copy.map_caption | escape }}</figcaption></figure>
     <div class="cv-scenes">
       {% for scene in copy.scenes %}
-      <figure class="cv-scene"><a href="{{ '/assets/programs/chatville/' | append: scene.image | relative_url }}" aria-label="{{ scene.expand | escape }}"><img src="{{ '/assets/programs/chatville/' | append: scene.image | relative_url }}" width="{{ scene.width }}" height="{{ scene.height }}" loading="lazy" alt="{{ scene.alt | escape }}"></a><figcaption><h3>{{ scene.title | escape }}</h3><p>{{ scene.body | escape }}</p></figcaption></figure>
+      <figure class="cv-scene"><a href="{{ '/assets/programs/chatville/' | append: scene.image | relative_url }}?v=20261220" aria-label="{{ scene.expand | escape }}"><img src="{{ '/assets/programs/chatville/' | append: scene.image | relative_url }}?v=20261220" width="{{ scene.width }}" height="{{ scene.height }}" loading="lazy" alt="{{ scene.alt | escape }}"></a><figcaption><h3>{{ scene.title | escape }}</h3><p>{{ scene.body | escape }}</p></figcaption></figure>
       {% endfor %}
     </div>
     <div class="cv-features">
